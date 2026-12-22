@@ -598,6 +598,9 @@ html.lofi :is(h1,h2,h3,h4,.cap b,.figs b,.xp b){font-family:var(--mono)!importan
 .vpill svg{width:12px;height:12px;fill:var(--acc);flex:none}
 @media(prefers-reduced-motion:reduce){.tick::before{animation:none}.shot>.ui{transition:none}.card:hover .shot>.ui{transform:none}}
 </style>
+<!-- GoatCounter analytics: each view (work, about, case studies) is counted as its own page -->
+<script>window.goatcounter = {no_onload: true};</script>
+<script data-goatcounter="https://jamiehsuu.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
 <div class="frame">
@@ -1255,6 +1258,19 @@ new ResizeObserver(fit).observe(as);addEventListener('resize',fit);addEventListe
     }, 90);
   });
   route();
+  // analytics: count the first view, then every switch between views
+  {
+    let last = '', tries = 0;
+    const track = () => {
+      const k = keyOf(), path = k === 'work' ? '/' : '/' + k;
+      if (path === last) return;
+      const gc = window.goatcounter;
+      if (!gc || !gc.count) { if (tries++ < 20) setTimeout(track, 500); return; }
+      last = path; tries = 0;
+      gc.count({path, title: document.title + (k === 'work' ? '' : ' · ' + k)});
+    };
+    track(); addEventListener('hashchange', track);
+  }
 }
 </script>
 </body>
