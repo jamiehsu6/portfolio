@@ -1,0 +1,1258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Product design portfolio</title>
+<meta name="claude:search" content="A product designer's portfolio website with a sticky intro sidebar, a rotating status line and a scrolling feed of large project mock-ups: a sign-in screen, a pet-care dashboard, a nonprofit program dashboard and a climbing logbook app. Work, About and Playground views switch from the top navigation, and a project opens a long-form case study. Clean white layout with monospace labels, fine grid lines and crosshair marks, in the style of a minimal designer portfolio or personal site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Inter:wght@400;500;600&family=Outfit:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0d0d0d);--ink:light-dark(#111111,#f2f2f2);--mute:light-dark(#77777c,#8d8d93);
+--body:light-dark(#4a4a50,#b9b9bf);--line:light-dark(#e6e6e6,#252525);--soft:light-dark(#f5f5f5,#171717);--acc:#ff5a1f;
+--sans:"Inter Tight",system-ui,-apple-system,sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{max-width:100%}
+html,body{overflow-x:clip}
+.frame{max-width:1320px;margin:0 auto;border-inline:1px solid var(--line);min-height:100vh;position:relative}
+
+/* header */
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:16px;padding:14px clamp(16px,3vw,32px)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;text-decoration:none;white-space:nowrap}
+.brand svg{width:20px;height:20px;display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round;flex:none}
+header nav{display:flex;border:1px solid var(--line);border-radius:6px;padding:3px;gap:2px;background:var(--bg)}
+header nav a{font:400 13px var(--mono);text-decoration:none;color:var(--mute);padding:8px 14px;border-radius:4px;min-height:36px;display:flex;align-items:center;gap:6px}
+header nav a sup{font:12px var(--mono);color:var(--mute)}
+header nav a{transition:color .3s}header nav a[aria-current=page]{color:var(--ink)}
+/* sliding highlight shared by the menu, case study menu and version toggles */
+.slide{position:relative;isolation:isolate}
+.thumb{position:absolute;left:0;top:0;z-index:-1;pointer-events:none;width:var(--w,0);height:var(--h,0);transform:translate(var(--x,0),var(--y,0));transition:transform .42s cubic-bezier(.4,0,.2,1),width .42s cubic-bezier(.4,0,.2,1),height .42s cubic-bezier(.4,0,.2,1)}
+.thumb.snap{transition:none}
+header nav .thumb{background:var(--soft);box-shadow:0 0 0 1px var(--line) inset;border-radius:4px}
+header nav a:focus-visible,.btn:focus-visible,.card:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.meta{justify-self:end;font:13px var(--mono);color:var(--mute);display:flex;gap:18px;white-space:nowrap}
+.tick{background:none;border:0;color:var(--mute);cursor:pointer;padding:8px 0;min-height:44px;align-items:center;gap:8px;width:calc(16ch + 15px);justify-content:flex-start;text-align:left;overflow:visible;white-space:nowrap}
+.tick::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--acc);flex:none;animation:pulse 2s ease-in-out infinite}
+.tick span{display:inline-block;will-change:transform,opacity}
+.tick:hover span{color:var(--ink)}
+.tick:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:4px}
+@keyframes pulse{50%{opacity:.35}}
+
+/* crosshair dividers */
+.rule{position:relative;border-top:1px solid var(--line)}
+.rule::before,.rule::after{content:"+";position:absolute;top:-11px;font:300 18px/20px var(--sans);color:var(--mute);width:20px;text-align:center}
+.rule::before{left:-10px}.rule::after{right:-10px}
+
+/* layout */
+main{display:grid;grid-template-columns:minmax(264px,336px) minmax(0,1fr)}
+aside{border-right:1px solid var(--line)}
+.side{position:sticky;top:65px;height:calc(100vh - 65px);display:flex;flex-direction:column;padding:clamp(20px,2.4vw,32px);overflow:auto}
+.avatar{width:84px;height:100px;border-radius:4px;background:linear-gradient(160deg,#d9d3c9,#8f8a82);display:grid;place-items:center;font:600 28px var(--sans);color:#fff;margin-bottom:22px}
+.lede{font-size:clamp(22px,2vw,26px);line-height:1.2;font-weight:500;letter-spacing:-.015em;margin:0 0 22px}
+.lede span{color:var(--mute)}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:var(--bg);text-decoration:none;font:500 15px var(--sans);padding:12px 18px;border-radius:6px;min-height:44px;align-self:flex-start}
+.btn::before{content:"";width:7px;height:7px;border-radius:50%;background:#3ad16b;box-shadow:0 0 0 3px color-mix(in srgb,#3ad16b 30%,transparent)}
+.facts{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:14px;font-size:15px;line-height:1.4}
+.facts span{display:block;font:12px var(--mono);color:var(--mute)}
+.side>*{flex:none}.facts{margin-bottom:36px!important}
+.facts.tag{display:flex;align-items:center;gap:8px;font:12px var(--mono);color:var(--mute);margin-top:0}
+.facts.tag i{width:6px;height:6px;border-radius:50%;background:var(--acc);flex:none}
+.links{margin-top:auto;padding-top:28px;display:flex;flex-direction:column;align-items:flex-start;gap:2px;font:13px var(--mono)}
+.links a{text-decoration:none;color:var(--mute);padding:6px 0}
+.links a:hover{color:var(--ink)}
+.links a{display:inline-flex;align-items:center;gap:6px}
+.links .arr{width:11px;height:11px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;opacity:.7;transition:transform .4s cubic-bezier(.3,1.6,.5,1),opacity .2s}
+.links a:hover .arr{transform:translate(2px,-1px) rotate(45deg);opacity:1}
+@media(prefers-reduced-motion:reduce){.links .arr{transition:none}}
+.note{font:12px var(--mono);color:var(--mute);margin-top:12px}
+
+/* work feed */
+.feed{padding:clamp(16px,2.4vw,28px);display:grid;gap:clamp(28px,4vw,48px)}
+/* two staggered columns: short, tall / tall, short */
+@media(min-width:760px){
+.feed{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(16px,1.8vw,24px);row-gap:0;align-items:start}
+.feed>.card{margin-bottom:clamp(28px,3.4vw,44px)}
+.feed>.card:nth-child(1){grid-area:1/1/2/2}.feed>.card:nth-child(2){grid-area:1/2/3/3}
+.feed>.card:nth-child(3){grid-area:2/1/4/2}.feed>.card:nth-child(4){grid-area:3/2/4/3}
+.feed>.card:nth-child(4n+1) .shot,.feed>.card:nth-child(4n) .shot{aspect-ratio:8/7;container-type:inline-size}
+.feed>.card:nth-child(4n+2) .shot,.feed>.card:nth-child(4n+3) .shot{aspect-ratio:8/9.6;container-type:inline-size}
+.feed .s2v .ui.cover{top:22%;left:11%;width:138%;max-width:none}
+.feed .s4 .cx-cover{top:13%;left:11%;width:78%}
+.feed .cap{gap:2px 12px;padding-top:14px}
+.feed .cap .n{display:none}
+.feed .cap b{order:1;font-size:17px;letter-spacing:-.01em}
+.feed .cap .y{order:2}
+.feed .cap .t{order:3;flex-basis:100%;font-size:15px}
+}
+.card{display:block;text-decoration:none;color:inherit;border-radius:6px}
+.shot{position:relative;aspect-ratio:19/10;border-radius:6px;overflow:hidden;display:block;isolation:isolate}
+.shot>.ui{position:absolute;top:20%;left:10%;width:80%}
+.shot>.ui{transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.card:hover .shot>.ui{transform:translateY(-6px) scale(1.012)}
+.cap{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;padding-top:12px;font-size:15px}
+.cap .n{font:13px var(--mono);color:var(--mute)}
+.cap b{font-weight:600}
+.cap .t{color:var(--mute)}
+.cap .y{margin-left:auto;color:var(--mute);font:13px var(--mono)}
+
+/* shared mock styles */
+.ui{font-family:var(--sans);color:#111;color-scheme:light}
+.panel{background:#fff;border-radius:14px;box-shadow:0 30px 60px -20px rgba(0,0,0,.35),0 2px 6px rgba(0,0,0,.08)}
+.sm{font-size:clamp(7px,1vw,12px)}
+.lab{color:#8a8a8f}
+
+/* crux */
+.rb-pains{display:grid;gap:36px;margin:36px 0 40px}
+.rb-pains figure{margin:0;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px;align-items:center}
+.rb-pains figure>div{height:290px;display:flex;align-items:center;justify-content:center}
+.rb-pains img{max-width:100%;max-height:100%;width:auto;height:auto;border-radius:4px}
+.rb-pains figcaption{font-size:15px;line-height:1.6;color:var(--body)}
+.rb-pains figcaption b{display:block;font-size:17px;font-weight:600;color:var(--ink);margin-bottom:4px;letter-spacing:-.01em}
+@media(max-width:640px){.rb-pains figure{grid-template-columns:1fr;gap:12px}.rb-pains figure>div{height:auto;max-height:340px}}
+.rb-sol{display:block;width:100%;height:auto;border-radius:8px}
+.rb-obj{margin-top:10px!important}
+.rb-duo{display:flex;justify-content:space-between;align-items:flex-start;gap:3%}
+.rb-duo .vidv{border:0;background:none}
+.rb-duo .rb-d.rb-full{width:100%}
+.rb-duo .rb-d{width:74.7%;aspect-ratio:1718/1121;border-radius:1.63%/2.5%}
+.rb-pw{width:22.3%;flex:none;background:#0b0b0c;padding:.58%;border-radius:12.4%/5.66%}
+.rb-duo .rb-p{width:100%;aspect-ratio:484/1089;border-radius:10.3%/4.6%}
+.rb-tvv{border:0!important;background:none!important;aspect-ratio:1994/1121!important;border-radius:.5%/.9%!important}
+.rb-flow{margin:28px 0}.rb-flow img{display:block;width:100%;height:auto}
+.rb-imp .imp-shot .pane img{max-width:100%;border-radius:6px}
+.rb-imp .imp-shot .pane img.rb-photo{width:100%;height:auto;max-height:100%}
+.cx-imp .imp-shot{aspect-ratio:16/10;background:none;border:0;border-radius:0;overflow:visible}
+.cx-imp .pane{position:absolute;inset:0;display:flex;justify-content:center;align-items:center;gap:4%;padding:2% 0;opacity:0;transition:opacity .25s}
+.cx-imp .pane.on{opacity:1}
+.imp-shot .pane img{position:static;opacity:1;width:auto;height:100%;object-fit:contain;filter:none;transition:none}
+@media(prefers-reduced-motion:reduce){.cx-imp .pane{transition:none}}
+.feat.app{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:clamp(24px,4vw,56px);align-items:center;margin:56px 0;padding-top:40px;border-top:1px solid var(--line)}
+.feat.app:first-of-type{border-top:0;padding-top:0}
+.ph-txt p{margin:0!important}
+.vid.ph-vid{aspect-ratio:9/19.5;border-radius:36px;border:1px dashed var(--line);padding:16px}
+video.ph-vid{display:block;width:100%;height:auto;aspect-ratio:496/1048;border:0;padding:0;border-radius:16.6%/7.87%;background:#232120;box-shadow:0 24px 40px -18px rgba(0,0,0,.35)}
+@media(max-width:720px){.feat.app{grid-template-columns:minmax(0,1fr)}.ph-vid{width:min(240px,70%);justify-self:center}}
+.quote .pos{font:italic 13px var(--mono);color:var(--mute);margin-left:6px}.quote b{font-weight:600}
+.cx .pains div{background:light-dark(#fbeee4,#2a1c14)}.cx .pains svg{stroke:light-dark(#a4502a,#f0b48f)}
+.steps{list-style:none;padding:0!important;margin:28px 0 0!important;counter-reset:st;display:grid;gap:0}
+.steps li{counter-increment:st;display:grid;grid-template-columns:44px 1fr;column-gap:8px;padding:16px 0!important;margin:0!important;border-top:1px solid var(--line)}
+.steps li::before{content:counter(st,decimal-leading-zero);font:12px var(--mono);color:var(--mute);padding-top:3px;grid-row:span 2}
+.steps b{font-size:15px;font-weight:600;color:var(--ink)}
+.steps p{margin:4px 0 0!important;font-size:15px!important}
+.bflow{margin:28px 0 8px}
+.bflow ol{list-style:none;padding:0!important;margin:0!important;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.bflow li{position:relative;margin:0!important;padding:14px 14px 14px;border:1px solid var(--line);border-radius:8px;font-size:14px;font-weight:500;color:var(--ink);line-height:1.35;display:flex;flex-direction:column;gap:6px}
+.bflow li span{font:11px var(--mono);color:var(--mute)}
+.bflow li small{font-size:12px;font-weight:400;color:var(--mute)}
+.bflow li:not(:last-child)::after{content:"→";position:absolute;right:-9px;top:50%;translate:0 -50%;font-size:12px;color:var(--mute);background:var(--bg);line-height:1;padding:2px 0}
+.bflow li.on{background:light-dark(#fbeee4,#2a1c14);border-color:transparent}
+.crew{margin:28px 0 8px;max-width:420px;display:flex;flex-direction:column}
+.tryme{align-self:flex-start;margin:0 0 8px;display:inline-flex;align-items:center;gap:5px;font:12px var(--mono);color:var(--acc);background:light-dark(#fff3ec,#2a1810);border:1px solid light-dark(#ffcdb6,#5a2a14);border-radius:99px;padding:3px 10px;transition:opacity .3s}
+.tryme svg{width:11px;height:11px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;animation:try-bob 1.6s ease-in-out infinite}
+@keyframes try-bob{50%{transform:translateY(2px)}}
+.crew:has(.bump[aria-pressed=true]) .tryme svg{animation:none}
+@media(prefers-reduced-motion:reduce){.tryme svg{animation:none}}
+.crew-card{max-width:420px;border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--bg)}
+.crew-h{font:11px var(--mono);color:var(--mute);text-transform:uppercase;letter-spacing:.06em}
+.crew-post{display:flex;align-items:center;gap:12px;margin-top:12px}
+.crew-post i{width:34px;height:34px;border-radius:50%;background:#f3cfa6;color:#7a3a17;display:grid;place-items:center;font-style:normal;font-weight:600;font-size:14px;flex:none}
+.crew-post div{flex:1;min-width:0;display:flex;flex-direction:column}
+.crew-post b{font-size:14px;font-weight:600;color:var(--ink)}
+.crew-post small{font-size:12px;color:var(--mute)}
+.bump{font:500 13px var(--sans);color:var(--ink);background:var(--soft);border:1px solid var(--line);border-radius:99px;padding:6px 12px;display:inline-flex;align-items:center;gap:6px;cursor:pointer;transition:transform .3s cubic-bezier(.3,1.6,.5,1),background-color .2s}
+.bump em{font-style:normal;font-family:var(--mono);font-size:12px;color:var(--mute)}
+.bump:hover{transform:translateY(-1px)}
+.bump[aria-pressed=true]{background:light-dark(#fbeee4,#2a1c14);border-color:light-dark(#f2c7a8,#5a3420)}
+.bump[aria-pressed=true] em{color:#d4622b}
+.bump.pop span{animation:bump-pop .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes bump-pop{40%{transform:scale(1.45) rotate(-14deg)}}
+.bump:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+@media(max-width:720px){.bflow ol{grid-template-columns:repeat(2,minmax(0,1fr))}.bflow li:nth-child(2)::after{display:none}}
+@media(prefers-reduced-motion:reduce){.bump,.bump.pop span{transition:none;animation:none}}
+/* 1 roblox cover */
+.s1{background:#f8dcc8}
+.shot.s1:has(.rb-logo){background:#000}
+.rb-logo{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.card:hover .rb-logo{transform:scale(1.03)}
+@media(prefers-reduced-motion:reduce){.rb-logo{transition:none}.card:hover .rb-logo{transform:none}}
+.cover{height:auto;display:block;border-radius:clamp(6px,1vw,12px);box-shadow:0 24px 48px -20px rgba(140,70,30,.3)}
+
+/* 2 vetrail cover */
+.s2v{background:#d6def8}
+.s2v .cover{box-shadow:0 24px 48px -20px rgba(30,45,120,.35)}
+
+/* 2 mobile (unused) */
+.s2{background:#ecebfb}
+.s2 .ui{display:flex;gap:3.5%;width:86%;justify-content:center;align-items:flex-start;padding-top:10%}
+.phone{width:30%;aspect-ratio:9/19;background:#0e1013;border-radius:clamp(14px,3vw,34px);padding:2.2%;box-shadow:0 30px 50px -20px rgba(40,30,90,.5);flex:none}
+.scr{height:100%;border-radius:clamp(11px,2.5vw,28px);background:linear-gradient(180deg,#16202a,#0b0f14);color:#eef2f5;padding:12% 8% 0;overflow:hidden;position:relative}
+.scr .top{display:flex;justify-content:space-between;font-size:clamp(5px,.75vw,9px);opacity:.8}
+.scr h4{margin:14% 0 4%;font-size:clamp(7px,1.1vw,13px);font-weight:600}
+.big{font-size:clamp(12px,2.1vw,26px);font-weight:600;letter-spacing:-.02em}
+.big small{font-size:.5em;color:#c3f25c;margin-left:4px}
+.chip{display:inline-block;background:#c3f25c;color:#111;border-radius:99px;padding:3% 10%;font-size:clamp(5px,.8vw,10px);font-weight:600;margin-top:8%}
+.ring{width:62%;aspect-ratio:1;margin:12% auto 0;border-radius:50%;background:conic-gradient(#c3f25c 0 72%,#26313b 0);display:grid;place-items:center}
+.ring::after{content:"";width:78%;aspect-ratio:1;border-radius:50%;background:#101820}
+.rows{display:grid;gap:clamp(3px,.8vw,8px);margin-top:10%}
+.rows div{background:#1c2731;border-radius:8px;padding:6% 7%;font-size:clamp(5px,.75vw,9px);display:flex;justify-content:space-between}
+.pet{width:34%;aspect-ratio:1;border-radius:50%;background:linear-gradient(150deg,#f3c27a,#d98b3a);display:grid;place-items:center;font-weight:600;font-size:clamp(9px,1.6vw,20px);color:#fff;margin-top:12%}
+.lab2{font-size:clamp(5px,.8vw,10px);opacity:.6;margin-top:2%}
+.msgs{display:grid;gap:clamp(3px,.7vw,8px);margin-top:8%}
+.msgs p{margin:0;background:#1c2731;border-radius:10px 10px 10px 3px;padding:6% 8%;font-size:clamp(5px,.75vw,9px);line-height:1.35;max-width:88%}
+.msgs p.me{background:#c3f25c;color:#111;justify-self:end;border-radius:10px 10px 3px 10px}
+.route{height:44%;margin:10% -8% 0;background:#1a2530;position:relative}
+.route svg{width:100%;height:100%}
+
+/* 3 nonprofit dashboard */
+.s3{background:linear-gradient(160deg,#2f7a4b,#1b4d2f)}
+.s3 .gog{top:20%;left:10%;width:84%;box-shadow:0 24px 48px -20px rgba(10,40,20,.5)}
+.feed .s3 .gog{top:17%;left:10%;width:140%;max-width:none}
+.s3 .panel{display:grid;grid-template-columns:20% 1fr;overflow:hidden;min-height:100%}
+.nav3{background:#f4f7f4;padding:8% 9%;display:grid;gap:clamp(4px,.8vw,9px);align-content:start;border-right:1px solid #e8eee8}
+.nav3 b{display:block;width:clamp(14px,2vw,24px);aspect-ratio:1;border-radius:6px;background:#2f7a4b;margin-bottom:20%}
+.nav3 span{display:block;height:clamp(5px,.7vw,8px);background:#dfe6df;border-radius:3px}
+.nav3 span.on{background:#8fd19e}
+.nav3 span:nth-child(even){width:75%}
+.main3{padding:4% 5%}
+.main3 .row3{display:flex;justify-content:space-between;align-items:baseline}
+.k3{display:grid;grid-template-columns:repeat(3,1fr);gap:4%;margin:4% 0}
+.k3 div{background:#f4f7f4;border-radius:8px;padding:6% 8%}
+.k3 b{display:block;font-size:clamp(10px,1.6vw,20px);font-weight:600;letter-spacing:-.02em}
+.tbl div{display:grid;grid-template-columns:1.3fr 1fr .9fr;gap:5%;align-items:center;padding:2.4% 0;border-top:1px solid #eee}
+.tbl div:first-child{border-top:0;color:#8a8a8f}
+.tbl i{display:block;height:clamp(4px,.6vw,7px);border-radius:9px;background:#e6ece6;overflow:hidden}
+.tbl i::after{content:"";display:block;height:100%;width:var(--w);background:#2f7a4b;border-radius:9px}
+.st{justify-self:start;border-radius:99px;padding:2% 8%;font-size:.85em;background:#e3f4e6;color:#1f6a3a}
+.st.w{background:#fff3d6;color:#8a5a00}
+
+/* 4 climbing logbook */
+.s4{background:#f8dcc8}
+.s4 .ui{display:flex;gap:5%;justify-content:center;align-items:flex-start;left:15%;width:70%}
+.s4 .cx-cover{display:flex;gap:4%;justify-content:center;align-items:flex-start;top:9%;left:17%;width:66%}
+.s4 .cx-cover img{width:46%;height:auto;display:block;filter:drop-shadow(0 24px 30px rgba(120,60,30,.22))}
+.s4 .phone{width:42%;background:#1a1410;border-bottom-left-radius:0;border-bottom-right-radius:0}
+
+.lt{background:#fbf8f4;color:#1a1410}
+.lt .top{opacity:.6}
+.lt h4{margin:10% 0 2%}
+.lt .lab2{opacity:.55}
+.route-n{font-size:clamp(9px,1.5vw,18px);font-weight:600;letter-spacing:-.01em;margin-top:6%}
+.chips{display:flex;flex-wrap:wrap;gap:clamp(2px,.5vw,6px);margin-top:6%}
+.chips span{border:1px solid #e4dbd0;border-radius:99px;padding:2.5% 7%;font-size:clamp(5px,.75vw,9px)}
+.chips span.on{background:#1a1410;color:#fbf8f4;border-color:#1a1410}
+.step{display:flex;justify-content:space-between;align-items:center;margin-top:8%;padding:5% 7%;border-radius:10px;background:#f1ebe3;font-size:clamp(5px,.8vw,10px)}
+.step b{font-size:1.4em}
+.save{margin-top:8%;background:#d4622b;color:#fff;border-radius:10px;text-align:center;padding:5%;font-size:clamp(6px,.85vw,10px);font-weight:600}
+.pyr{display:grid;gap:clamp(2px,.45vw,5px);margin-top:8%}
+.pyr div{display:grid;grid-template-columns:2.2em 1fr;align-items:center;gap:6%;font-size:clamp(5px,.75vw,9px)}
+.pyr i{display:block;height:clamp(6px,1vw,12px);border-radius:3px;background:#d4622b;width:var(--w)}
+.log{margin-top:9%;display:grid;gap:clamp(2px,.5vw,6px)}
+.log div{display:flex;justify-content:space-between;padding:4% 0;border-top:1px solid #ece4da;font-size:clamp(5px,.75vw,9px)}
+
+/* about */
+.about{padding:clamp(20px,3vw,40px);max-width:880px}
+.about h1{font-size:clamp(30px,3.6vw,46px);line-height:1.05;letter-spacing:-.025em;font-weight:500;margin:6px 0 24px}
+.about h1 span{color:var(--mute)}
+.about p{font-size:16px;line-height:1.7;color:var(--body);max-width:720px;margin:0 0 16px}
+.about h2{font:12px var(--mono);color:var(--mute);margin:44px 0 10px;font-weight:400}
+.xp{list-style:none;margin:0;padding:0}
+.xp li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) 20ch;gap:16px;padding:16px 0;border-top:1px solid var(--line);align-items:baseline}
+.xp li:last-child{border-bottom:1px solid var(--line)}
+.xp b{font-weight:600}
+.xp span{color:var(--mute)}
+.xp time{font:13px var(--mono);color:var(--mute);text-align:right;white-space:nowrap}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tags span{border:1px solid var(--line);border-radius:99px;padding:6px 12px;font-size:14px}
+.reel{margin:36px 0 0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.reel-track{display:flex;width:max-content;animation:reel 45s linear infinite}
+.reel:focus-visible .reel-track{animation-play-state:paused}
+.reel:focus-visible{outline:2px solid var(--acc);outline-offset:4px}
+.reel-set{display:flex;gap:14px;padding-right:14px}
+.reel figure{margin:0;flex:none}
+.reel img{display:block;height:240px;width:auto;aspect-ratio:3/4;object-fit:cover;border-radius:8px;background:var(--soft)}
+.reel .wide img{aspect-ratio:4/3}
+.reel figcaption{font:12px var(--mono);color:var(--mute);margin-top:8px;display:flex;align-items:center;gap:6px}
+.reel figcaption::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--acc);flex:none}
+@keyframes reel{to{transform:translateX(-50%)}}
+@media(max-width:720px){.reel img{height:200px}}
+@media(prefers-reduced-motion:reduce){.reel{overflow-x:auto;-webkit-mask-image:none;mask-image:none}.reel-track{animation:none}.reel-set[aria-hidden]{display:none}}
+.tags.tools{margin-top:8px}.tags.tools span{background:var(--soft);border-color:transparent}
+.xp b small{font:12px var(--mono);color:var(--mute);font-weight:400;margin-left:6px;white-space:nowrap}
+
+/* playground */
+.play{padding:clamp(20px,3vw,40px)}
+.play h1{font-size:clamp(30px,3.6vw,46px);line-height:1.05;letter-spacing:-.025em;font-weight:500;margin:6px 0 10px}
+.play>p{color:var(--mute);margin:0 0 28px;max-width:60ch}
+.pg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:clamp(16px,2vw,24px)}
+.pg figure{margin:0}
+.exp{aspect-ratio:1;border-radius:6px;display:grid;place-items:center;overflow:hidden;position:relative}
+.pg figcaption{display:flex;justify-content:space-between;gap:12px;padding-top:10px;font-size:15px}
+.pg figcaption span{color:var(--mute);font:13px var(--mono)}
+.e1{background:#111}
+.e1 i{width:46%;aspect-ratio:1;border-radius:50%;background:conic-gradient(from 0deg,#ff5a1f,#ffb3d1,#7ab8ff,#b8f5d0,#ff5a1f);filter:blur(18px);animation:spin 8s linear infinite}
+.e2{background:#f1efe9;color:#111;font:600 clamp(80px,12vw,140px)/1 var(--sans);letter-spacing:-.06em}
+.e2 b{transition:font-weight .4s,letter-spacing .4s;font-weight:300}
+.e2:hover b{font-weight:700;letter-spacing:-.02em}
+.e3{background:#dfe9ff}
+.sw{width:42%;aspect-ratio:2;border-radius:99px;background:#fff;box-shadow:0 10px 30px -10px rgba(30,60,140,.4);position:relative;cursor:pointer;border:0;padding:0}
+.sw::after{content:"";position:absolute;top:8%;left:5%;height:84%;aspect-ratio:1;border-radius:50%;background:#1b2b5a;transition:left .35s cubic-bezier(.5,1.6,.4,1),background .35s}
+.sw[aria-pressed=true]{background:#2f6bff}.sw[aria-pressed=true]::after{left:calc(95% - 42%);background:#fff}
+.sw:focus-visible{outline:2px solid var(--acc);outline-offset:4px}
+.e4{background:#ff5a1f}
+.dots{display:flex;gap:10px}.dots i{width:16px;height:16px;border-radius:50%;background:#fff;animation:hop 1s ease-in-out infinite}
+.dots i:nth-child(2){animation-delay:.12s}.dots i:nth-child(3){animation-delay:.24s}
+.e5{background:#e9e4f7}
+.stack{position:relative;width:52%;aspect-ratio:3/4}
+.stack i{position:absolute;inset:0;border-radius:10px;background:#fff;box-shadow:0 12px 30px -12px rgba(60,40,120,.45);transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.stack i:nth-child(1){background:#c9bdf0;transform:rotate(-8deg)}.stack i:nth-child(2){background:#ddd5f7;transform:rotate(4deg)}
+.e5:hover .stack i:nth-child(1){transform:rotate(-16deg) translateX(-22%)}.e5:hover .stack i:nth-child(2){transform:rotate(12deg) translateX(22%)}
+.e6{background:#0f1a14;grid-template-columns:repeat(5,1fr);gap:0;place-items:stretch}
+.e6 i{display:block;transition:flex .3s}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes hop{0%,100%{transform:translateY(0)}40%{transform:translateY(-18px)}}
+@media(prefers-reduced-motion:reduce){.e1 i,.dots i{animation:none}.stack i,.e2 b,.sw::after{transition:none}}
+
+/* case study */
+main.solo{grid-template-columns:minmax(0,1fr)}main.solo aside{display:none}
+/* control panel (sidebar): theme, lo-fi, grayscale, grid, no motion */
+.ctl{--base:light-dark(#f3f3f5,#222327);--hi:light-dark(#fff,rgba(255,255,255,.06));--lo:light-dark(rgba(150,152,170,.3),rgba(0,0,0,.62));padding:16px;border-radius:34px;background:var(--base);box-shadow:inset 2px 2px 3px var(--hi),inset -2px -3px 5px light-dark(rgba(0,0,0,.04),rgba(0,0,0,.4)),0 0 0 1px light-dark(rgba(0,0,0,.035),transparent),0 1px 2px light-dark(rgba(0,0,0,.05),rgba(0,0,0,.4)),0 22px 44px -22px light-dark(rgba(40,42,60,.25),rgba(0,0,0,.7));display:grid;gap:16px;max-width:none;view-transition-name:ctl;flex:none;margin:0}
+.ctl button{font:inherit;color:inherit;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.ctl svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.ctl svg .fill{fill:currentColor;stroke:none}
+.ctl-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:18px 14px 18px 18px;border-radius:24px;background:var(--base);box-shadow:-5px -5px 11px var(--hi),6px 6px 13px var(--lo),inset 1px 1px 1px var(--hi)}
+.ctl-time{min-width:0}.ctl-time b{display:block;white-space:nowrap;font:400 26px/1 Outfit,var(--sans);letter-spacing:.01em;color:var(--ink);font-variant-numeric:tabular-nums}
+.ctl-time span{display:block;white-space:nowrap;font:11.5px var(--mono);color:var(--mute);margin-top:8px}
+.ctl-theme{display:flex;gap:4px;padding:4px;border-radius:99px;background:var(--base);box-shadow:inset 4px 4px 9px var(--lo),inset -4px -4px 9px var(--hi);flex:none}
+.ctl-theme button{width:38px;height:34px;border-radius:99px;background:none;display:grid;place-items:center;color:var(--mute);transition:color .3s}
+.ctl-theme button[aria-pressed=true]{color:var(--ink)}
+.ctl-theme .thumb{background:var(--base);border-radius:99px;box-shadow:-3px -3px 6px var(--hi),3px 3px 7px var(--lo)}
+.ctl-top{display:grid!important;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:14px!important;padding:14px!important}
+.ctl-dial{width:96px;height:96px;border-radius:50%;background:var(--base);box-shadow:inset 4px 4px 9px var(--lo),inset -4px -4px 9px var(--hi)}
+.ctl-dial svg{width:100%;height:100%;display:block;stroke:none}
+.ctl-dial .tk{stroke:light-dark(#b9b9c0,#4a4b52);stroke-width:1.4;stroke-linecap:round}
+.ctl-dial text{font:7px var(--mono);fill:var(--mute);text-anchor:middle}
+.ctl-dial line{stroke-linecap:round;transform-origin:50px 50px}
+.ctl-dial .hh{stroke:var(--ink);stroke-width:3.2}
+.ctl-dial .mh{stroke:var(--ink);stroke-width:2}
+.ctl-dial .sh{stroke:#ff5a1f;stroke-width:1}
+.ctl-dial .pin{fill:var(--base);stroke:var(--ink);stroke-width:1.4}
+.ctl-right{display:flex;flex-direction:column;align-items:flex-start;gap:12px;min-width:0}
+.ctl-right .ctl-time b{font-size:21px!important}
+/* panel hover: lifts and tilts gently toward the cursor; tiles rise, icons pop */
+.ctl{transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s ease;transform:perspective(900px) rotateX(var(--tx,0deg)) rotateY(var(--ty,0deg)) scale(var(--ts,1));will-change:transform}
+.ctl.hov{--ts:1.02;transition:transform .2s ease-out,box-shadow .5s ease}
+.ctl-t{transition:box-shadow .28s ease,color .28s ease,transform .35s cubic-bezier(.3,1.5,.5,1)!important}
+.ctl-t.hv{transform:translateY(-3px)}
+.ctl-t::after{content:"";position:absolute;inset:-2px -2px -7px}
+.ctl-t:active{transform:translateY(-1px) scale(.99)}
+.ctl-t svg{transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.ctl-t.hv svg{transform:scale(1.15) rotate(-6deg)}
+.ctl-dial{transition:transform .5s cubic-bezier(.3,1.5,.5,1)}
+.ctl-top.hv .ctl-dial{transform:scale(1.04)}
+@media(prefers-reduced-motion:reduce){.ctl,.ctl.hov,.ctl-t,.ctl-t svg,.ctl-dial{transition:none!important;transform:none!important}}
+/* theme switch: springy knob, icons react on hover, a little spin when chosen */
+.ctl-theme .thumb{transition:transform .6s cubic-bezier(.5,1.35,.4,1),width .6s cubic-bezier(.5,1.35,.4,1),scale .2s ease,background-color .6s ease,box-shadow .6s ease!important}
+html.theming,html.theming :not(.thumb,.ctl,.ctl-t,.ctl svg),html.theming ::before,html.theming ::after{transition:background-color .6s ease,color .6s ease,border-color .6s ease,fill .6s ease,stroke .6s ease,box-shadow .6s ease,outline-color .6s ease,text-decoration-color .6s ease!important}
+html.theming .ctl{transition:transform .5s cubic-bezier(.2,.8,.2,1),background-color .6s ease,color .6s ease,box-shadow .6s ease!important}html.theming .ctl-t{transition:transform .35s cubic-bezier(.3,1.5,.5,1),background-color .6s ease,color .6s ease,box-shadow .6s ease!important}
+.ctl-theme:active .thumb{scale:.92}
+.ctl-theme button svg{transition:transform .45s cubic-bezier(.3,1.6,.5,1)}
+.ctl-theme button[data-theme=light].hv svg{transform:rotate(45deg) scale(1.18)}
+.ctl-theme button[data-theme=dark].hv svg{transform:rotate(-18deg) scale(1.18)}
+.ctl-theme button.pop svg{animation:th-pop .6s cubic-bezier(.3,1.5,.5,1)}
+@keyframes th-pop{0%{transform:scale(.6) rotate(-90deg)}100%{transform:none}}
+@media(prefers-reduced-motion:reduce){.ctl-theme .thumb,.ctl-theme button svg{transition:none!important}.ctl-theme button.pop svg{animation:none}}
+.ctl-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.ctl-t{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:10px;height:96px;padding:15px 15px 14px;border-radius:24px;background:var(--base);color:var(--mute)!important;text-align:left;box-shadow:-5px -5px 11px var(--hi),6px 6px 13px var(--lo),inset 1px 1px 1px var(--hi);transition:box-shadow .28s ease,color .28s ease,transform .18s ease}
+.ctl-t span{font:12.5px var(--mono);letter-spacing:.01em}
+.ctl-t i{position:absolute;top:16px;right:16px;width:8px;height:8px;border-radius:50%;background:light-dark(#dcdce1,#34353b);box-shadow:inset 1px 1px 2px var(--lo);transition:background .28s,box-shadow .28s}
+.ctl-t.hv{color:var(--ink)!important}
+.ctl-t[aria-pressed=true]{color:var(--ink)!important;background:var(--base);box-shadow:inset 4px 4px 9px var(--lo),inset -4px -4px 9px var(--hi)}
+.ctl-t[aria-pressed=true] i{background:#ff5a1f;box-shadow:0 0 0 3px rgba(255,90,31,.18),0 0 10px rgba(255,90,31,.6)}
+.ctl button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+@media(max-width:900px){.ctl{margin:22px 0 0}}
+@media(min-width:901px) and (max-height:860px){.ctl-t{height:74px;padding:12px 13px 11px}.ctl-top{padding:13px 12px 13px 16px}.ctl-time b{font-size:25px}.facts{margin-bottom:26px!important}}
+::view-transition-old(ctl){display:none}::view-transition-new(ctl){animation:none}
+::view-transition{pointer-events:none}
+::view-transition-old(root){animation:none}
+::view-transition-new(root){animation:fid-reveal .65s cubic-bezier(.5,0,.2,1) both}
+html.vt-fade::view-transition-old(root),html.vt-fade::view-transition-old(ctl){display:block;animation:none}html.vt-fade::view-transition-new(root),html.vt-fade::view-transition-new(ctl){animation:vt-fade .6s cubic-bezier(.4,0,.2,1) both}html.vt-fade::view-transition-group(ctl){animation:none}@keyframes vt-fade{from{opacity:0}to{opacity:1}}
+@keyframes fid-reveal{from{clip-path:circle(0 at var(--rx,0) var(--ry,0))}to{clip-path:circle(150vmax at var(--rx,0) var(--ry,0))}}
+/* grid background */
+html.grid .frame{background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:24px 24px;background-position:var(--gx,-1px) var(--gy,-1px)}
+/* grayscale */
+html.gray :is(#work-view,#about-view,article.cs,.side>:not(.ctl),header){filter:grayscale(1)}
+/* inspect: every box gets a dashed outline; hovering shows its size and type like a design tool */
+html.inspect :is(main,header,footer) :not(svg *,.ctl,.ctl *){outline:1px dashed rgba(255,90,31,.3);outline-offset:-1px}
+.insp-box{position:fixed;left:0;top:0;z-index:60;pointer-events:none;border:1px solid #ff5a1f;background:rgba(255,90,31,.07);opacity:0;transition:opacity .15s}
+.insp-box.on{opacity:1}
+.insp-tag{position:absolute;left:-1px;bottom:100%;margin-bottom:4px;display:flex;gap:8px;white-space:nowrap;font:11px/1 var(--mono);color:#fff;background:#ff5a1f;padding:5px 7px;border-radius:4px}
+.insp-tag em{font-style:normal;opacity:.8}
+.insp-box.below .insp-tag{bottom:auto;top:100%;margin:4px 0 0}
+/* the lo-fi (wireframe) site */
+html.lofi{--acc:#9a9a9a;--wfx:linear-gradient(to top right,transparent calc(50% - .7px),#cbcbcb calc(50% - .7px),#cbcbcb calc(50% + .7px),transparent calc(50% + .7px)),linear-gradient(to bottom right,transparent calc(50% - .7px),#cbcbcb calc(50% - .7px),#cbcbcb calc(50% + .7px),transparent calc(50% + .7px)),light-dark(#f1f1f1,#26262a)}
+html.lofi :is(#work-view,#about-view,article.cs,.side>:not(.ctl),header .brand){filter:grayscale(1)}
+html.lofi main :is(img,video){object-position:-99999px 0;background:var(--wfx)!important;box-shadow:0 0 0 1px #cfcfcf inset!important;border-radius:6px}
+html.lofi .avatar{background:var(--wfx);color:transparent;box-shadow:0 0 0 1px #cfcfcf inset}
+html.lofi :is(.sec p,.about p,.cs-lede,.cap .t,.lede,.facts li,.sec li,.figs span,.xp span,.reel figcaption){color:transparent!important;background-image:repeating-linear-gradient(180deg,transparent 0 .3lh,light-dark(#dedede,#3a3a40) .3lh .72lh,transparent .72lh 1lh);border-radius:3px}
+html.lofi :is(.sec p,.about p,.cs-lede,.cap .t,.lede,.facts li,.sec li,.figs span,.xp span,.reel figcaption) *{color:transparent!important;background:none}
+html.lofi .facts li span{color:var(--mute)!important}
+html.lofi :is(h1,h2,h3,h4,.cap b,.figs b,.xp b){font-family:var(--mono)!important;font-weight:400!important;letter-spacing:-.02em!important}
+@media(hover:hover) and (pointer:fine){html.lofi,html.lofi :is(a,button,[role=tab],label,summary,.card,.card *),html.lofi :is(.ctl button,.tick,.seg button,.sw){cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M3 21l1.2-4.6L15.8 4.8a2 2 0 0 1 2.8 0l.6.6a2 2 0 0 1 0 2.8L7.6 19.8z' fill='%23f4f4f4' stroke='%23222' stroke-width='1.5' stroke-linejoin='round'/%3E%3Cpath d='M13.8 6.8l3.4 3.4' stroke='%23222' stroke-width='1.5'/%3E%3C/svg%3E") 3 21,auto}}
+/* page transitions */
+.vt-leave{opacity:0;transition:opacity .09s ease-out}
+.vt-enter{animation:vt-in .3s cubic-bezier(.2,.8,.2,1) both}
+@keyframes vt-in{from{opacity:0;transform:translateY(8px)}}
+@media(prefers-reduced-motion:reduce){.vt-leave{transition:none}.vt-enter{animation:none}}
+.cs{padding:clamp(24px,4vw,56px) clamp(16px,5vw,72px) 24px}
+.back{font:13px var(--mono);color:var(--mute);text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+.back:hover{color:var(--ink)}
+.cs h1{font-size:clamp(36px,5vw,56px);line-height:1.05;letter-spacing:-.03em;font-weight:500;margin:8px 0 10px}
+.cs-lede{font-size:clamp(18px,1.8vw,22px);color:var(--mute);margin:0 0 32px;max-width:none;line-height:1.35;text-wrap:balance}
+.cs-meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);margin:0 0 32px}
+.cs-meta div{padding:16px 16px 16px 0}
+.cs-meta dt{font:12px var(--mono);color:var(--mute);margin-bottom:4px}
+.cs-meta dd{margin:0;font-size:15px;line-height:1.45}
+.cs-hero{margin-bottom:24px}
+.proto{display:inline-flex;align-items:center;gap:9px;margin:-14px 0 32px;padding:10px 16px 10px 14px;border-radius:99px;background:var(--ink);color:var(--bg);font-size:14px;font-weight:500;text-decoration:none;transition:transform .3s cubic-bezier(.3,1.5,.5,1),box-shadow .3s ease}
+.proto:hover{transform:translateY(-2px);box-shadow:0 8px 20px -8px light-dark(rgba(0,0,0,.35),rgba(0,0,0,.8))}
+.proto:active{transform:translateY(0)}
+.proto:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.proto .dot{width:7px;height:7px;border-radius:50%;background:#3ddc84;box-shadow:0 0 0 3px rgba(61,220,132,.22);animation:proto-pulse 2s ease-in-out infinite}
+@keyframes proto-pulse{50%{box-shadow:0 0 0 5px rgba(61,220,132,.08)}}
+.proto .arr{width:11px;height:11px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .4s cubic-bezier(.3,1.6,.5,1)}
+.proto:hover .arr{transform:translate(2px,-1px) rotate(45deg)}
+@media(prefers-reduced-motion:reduce){.proto,.proto .arr{transition:none}.proto .dot{animation:none}}
+.cs-body{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr);gap:40px;border-top:1px solid var(--line)}
+.toc{position:sticky;top:90px;align-self:start;display:flex;flex-direction:column;padding-top:44px}
+.toc a{font:13px var(--mono);color:var(--mute);text-decoration:none;padding:9px 0 9px 14px;border-left:1px solid var(--line);min-height:40px;display:flex;align-items:center}
+.toc a:hover{color:var(--ink)}
+.toc a{transition:color .3s}.toc a.on{color:var(--ink)}
+.toc .thumb{width:2px;background:var(--acc)}
+.toc a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.sec{padding:48px 0;border-top:1px solid var(--line);scroll-margin-top:calc(var(--hh,65px) + 16px)}
+.sec:first-child{border-top:0}
+.sec>h2{font:12px var(--mono);color:var(--mute);margin:0 0 12px;font-weight:400;letter-spacing:.02em;display:flex;align-items:center;gap:8px}
+.sec>h2::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--acc)}
+.sec>div{max-width:720px}
+.sec h3{font-size:clamp(22px,2.2vw,28px);line-height:1.2;letter-spacing:-.015em;font-weight:500;margin:0 0 16px}
+.sec h4{font-size:16px;font-weight:600;margin:32px 0 8px}
+.sec p{font-size:16px;line-height:1.7;margin:0 0 16px;color:var(--body)}
+.sec ul{padding-left:20px;margin:0 0 16px;font-size:16px;line-height:1.7;color:var(--body)}.sec li{margin:0 0 10px}.sec li b{color:var(--ink);font-weight:600}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0;border:1px solid var(--line);border-radius:6px;margin:40px 0}
+.figs div{padding:18px 20px;border-right:1px solid var(--line)}.figs div:last-child{border-right:0}
+.figs b{display:block;font-size:clamp(28px,3vw,38px);font-weight:500;letter-spacing:-.03em;line-height:1.1}
+.figs span{font-size:14px;color:var(--mute)}
+.ph{aspect-ratio:16/9;border-radius:6px;background:var(--soft);border:1px dashed var(--line);display:grid;place-items:center;margin:40px 0;font:13px var(--mono);color:var(--mute);text-align:center;padding:16px}
+.notes{list-style:none;padding:0!important;margin:40px auto!important;max-width:580px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.5vw,18px)}
+.notes li{margin:0!important;aspect-ratio:1;background:#d6def8;color:#1c2442;border-radius:3px;padding:clamp(12px,1.3vw,18px);display:flex;flex-direction:column;justify-content:space-between;font-size:clamp(13px,1.05vw,15px);line-height:1.4;letter-spacing:-.01em;box-shadow:0 10px 18px -12px rgba(30,45,120,.35)}
+.notes li:nth-child(odd){transform:rotate(-.6deg)}.notes li:nth-child(3n){transform:rotate(.8deg)}
+.notes small{font:11px var(--mono);color:#5a6488;letter-spacing:0}
+@media(max-width:720px){.notes{grid-template-columns:repeat(2,minmax(0,1fr))}.notes li{font-size:14px}}
+.pains{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:40px 0}
+.pains div{background:light-dark(#eef1fc,#161a2a);border-radius:6px;padding:12px 18px;display:grid;grid-template-columns:auto 1fr;column-gap:10px;align-items:center}
+.pains svg{width:18px;height:18px;fill:none;stroke:light-dark(#2f3f86,#a9b6f0);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;display:block;margin:0}
+.pains b{display:block;font-size:14px;font-weight:600;color:var(--ink);margin:0;letter-spacing:-.01em}
+.pains p{grid-column:1/-1;font-size:13px!important;line-height:1.5!important;margin:4px 0 0!important}
+@media(max-width:720px){.pains{grid-template-columns:minmax(0,1fr)}}
+.flow{margin:40px 0;overflow-x:auto;scrollbar-width:thin}
+.flow svg{display:block;width:100%;min-width:640px;height:auto}
+.flow figcaption{font:12px var(--mono);color:var(--mute);margin-top:12px}
+.flow text{font-family:var(--sans);font-size:14px;fill:var(--ink);dominant-baseline:central}
+.flow .m{font:11px var(--mono);fill:var(--mute)}
+.flow .pill{fill:#d6def8;stroke:none}.flow .pill+text{font-weight:600;fill:#1c2442}
+.flow .card{fill:var(--bg);stroke:var(--line)}.flow .head{fill:var(--soft)}
+.flow .row{stroke:var(--line)}
+.flow .chip{fill:light-dark(#eef1fc,#161a2a)}
+.flow .ln{fill:none;stroke:light-dark(#7f8cc9,#6f7cc0);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.flow .dash{stroke:var(--acc);stroke-dasharray:4 5}
+.flow .st{fill:var(--acc)}.flow .st+text{fill:#fff;font-weight:600;font-size:13px}
+.wf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 20px;margin:40px 0}
+.wf figure{margin:0}.wf svg{display:block;width:100%;height:auto}
+.wf figcaption{font:12px var(--mono);color:var(--mute);margin-top:10px}
+.wf text{font-family:var(--sans);font-size:9px;fill:var(--mute);dominant-baseline:central}
+.wf .t{fill:var(--ink);font-weight:600}.wf .h{fill:var(--ink);font-weight:600;font-size:8px}.wf .sm{font-size:7px}
+.wf .fr{fill:var(--bg);stroke:var(--line)}.wf .dv{stroke:var(--line)}
+.wf .b{fill:var(--soft)}.wf .k{fill:light-dark(#e3e3e6,#2a2a2e)}.wf .x{stroke:light-dark(#c9c9cd,#3a3a3f);fill:none}
+.wf .on{fill:light-dark(#e9e9eb,#26262a)}.wf .ac{fill:light-dark(#3a3a3e,#d0d0d4)}.wf .ac+text{fill:var(--bg)!important}.wf .acs{stroke:var(--ink);stroke-width:1.5}
+@media(max-width:720px){.wf{grid-template-columns:minmax(0,1fr)}}
+.bb{--vn:#1c4c77;--vb:#2b61b0;--vt:#ebf2fb;--vi:#182028;--vm:#6b7177;--vl:#e6e9ef;--vc:#f3f5f9;margin:40px 0;border:1px solid var(--line);border-radius:10px;padding:clamp(16px,2.2vw,24px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px 20px}
+.bb>section{min-width:0}.bb .b-full{grid-column:1/-1}
+.bb h5{font:12px var(--mono);color:var(--mute);margin:0 0 10px;padding-bottom:8px;border-bottom:1px solid var(--line);font-weight:400}
+.bb .b-pan{background:var(--vc);border-radius:8px;padding:14px;color:var(--vi);font-family:Inter,var(--sans)}
+.bb .b-logo{display:flex;align-items:center;gap:8px;height:76px;justify-content:center}
+.bb .b-logo img{height:30px;width:auto}.bb .b-logo b{font:600 24px Outfit,var(--sans);color:var(--vn);letter-spacing:-.01em}
+.bb .b-ics{display:grid;grid-template-columns:repeat(6,1fr);gap:12px 4px;height:76px;align-content:center;padding:8px 10px}
+.bb .b-ics svg{width:18px;height:18px;margin:auto;display:block;fill:none;stroke:var(--vi);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.bb .b-ics svg.b{stroke:var(--vb)}
+.bb .b-cols{display:grid;grid-template-columns:3fr 3fr 4fr;gap:16px}.bb .b-cols>div{display:flex;flex-wrap:wrap;gap:8px}
+.bb .b-cols h6{font:500 12px var(--sans);color:var(--ink);margin:0;width:100%}
+.bb .b-sw{display:flex;flex-direction:column;gap:5px;flex:1;min-width:0}
+.bb .b-sw i{width:100%;height:34px;border-radius:6px;flex:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08);position:relative}
+.bb .b-sw i em{position:absolute;width:10px;height:10px;left:8px;top:12px;border-radius:50%}
+.bb .b-sw code{font:10px var(--mono);color:var(--mute);display:block}
+.bb .b-ty{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:7px 0;border-bottom:1px solid var(--line)}
+.bb .b-ty:last-child{border-bottom:0}
+.bb .b-ty span{font:10px/1.4 var(--mono);color:var(--mute);text-align:right;flex:none;order:2}
+.bb .b-ty p{margin:0!important;color:var(--ink)!important;line-height:1.25!important;font-family:Inter,var(--sans)}
+.bb .b-o{font-family:Outfit,var(--sans)!important;font-weight:600;letter-spacing:-.01em}
+.bb .b-cmp{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.bb .b-cmp .b-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.bb .b-btn{font:600 12px Inter,var(--sans);border-radius:7px;padding:7px 12px;border:1px solid transparent}
+.bb .b-bp{background:var(--vb);color:#fff}.bb .b-bs{background:#fff;border-color:#d9dde4;color:var(--vi)}.bb .b-bt{color:var(--vb);padding:7px 4px}
+.bb .b-chip{font:500 11px Inter,var(--sans);border-radius:99px;padding:4px 8px;display:inline-flex;gap:5px;align-items:center}
+.bb .b-cg{background:#e8f6ec;color:#2e6b47}.bb .b-co{background:#fff0e4;color:#9a5426}.bb .b-ca{background:#eceafa;color:#5b45a8}.bb .b-cn{background:#e9ebef;color:#4f525d}
+.bb .b-cnt{background:var(--vb);color:#fff;font:600 11px Inter,var(--sans);width:20px;height:20px;border-radius:50%;display:inline-grid;place-items:center}
+.bb .b-dt{background:var(--vt);border-radius:8px;width:42px;height:44px;display:grid;place-content:center;text-align:center;color:var(--vn)}
+.bb .b-dt small{font:600 9px Inter,var(--sans);letter-spacing:.04em}.bb .b-dt b{font:600 16px Outfit,var(--sans);line-height:1}
+.bb .b-nav{display:flex;align-items:center;gap:10px;background:var(--vt);color:var(--vb);font:600 12px Inter,var(--sans);border-radius:7px;padding:8px 12px;width:110px}
+.bb .b-nav svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.bb .b-card{background:#fff;border-radius:10px;padding:8px 12px 8px 8px;display:flex;gap:8px;align-items:center;box-shadow:0 1px 2px rgba(16,24,40,.05)}
+.bb .b-card .b-ic{width:28px;height:28px;border-radius:8px;background:#e8f6ec;display:grid;place-items:center}
+.bb .b-card .b-ic svg{width:15px;height:15px;fill:none;stroke:#2e6b47;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.bb .b-card small{display:block;font-size:10px;color:var(--vm)}.bb .b-card b{font:600 14px Outfit,var(--sans);display:block}
+@media(max-width:720px){.bb{grid-template-columns:minmax(0,1fr)}.bb .b-cols{grid-template-columns:minmax(0,1fr)}}
+.deck{display:block;margin:40px 0;text-decoration:none;color:inherit}
+.deck .stage{position:relative;aspect-ratio:19/10;border-radius:6px;background:#d6def8;overflow:hidden;container-type:inline-size}
+.deck .sl{position:absolute;left:17%;top:15%;width:66%;aspect-ratio:16/9;border-radius:clamp(4px,.8cqw,8px);background:#fff;box-shadow:0 24px 48px -20px rgba(30,45,120,.35);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.deck .s3{transform:translate(9%,-9%) scale(.9);background:#eef1fc}.deck .s2{transform:translate(4.5%,-4.5%) scale(.95);background:#f6f8fe}
+.deck .s1{padding:5.5cqw 6cqw;display:flex;flex-direction:column;justify-content:space-between;color:#182028;font-family:Inter,var(--sans)}
+.deck .s1 .lg{display:flex;align-items:center;gap:1cqw;font:600 2.6cqw Outfit,var(--sans);color:#1c4c77}.deck .s1 .lg img{height:3.4cqw;width:auto}
+.deck .s1 h5{font:600 4.6cqw/1.12 Outfit,var(--sans);letter-spacing:-.01em;margin:0;max-width:85%}
+.deck .s1 small{font:1.6cqw var(--mono);color:#6b7177}
+.deck:hover .s1{transform:translateY(-2%)}.deck:hover .s3{transform:translate(11%,-11%) scale(.9)}.deck:hover .s2{transform:translate(5.5%,-5.5%) scale(.95)}
+.deck .cap{display:flex;justify-content:space-between;gap:12px;margin-top:12px;font:13px var(--mono);color:var(--mute)}
+.deck:hover .cap span:last-child{color:var(--ink)}
+@media(prefers-reduced-motion:reduce){.deck .sl{transition:none}}
+.imp{margin:48px 0}
+.imp-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px}
+.imp-top h4{margin:0!important;display:flex;align-items:baseline;gap:10px}.imp-top h4 span{font:12px var(--mono);color:var(--mute);font-weight:400}
+.seg{display:inline-flex;gap:2px;padding:3px;border-radius:99px;background:var(--soft);border:1px solid var(--line)}
+.seg button{font:12px var(--mono);color:var(--mute);background:none;border:0;border-radius:99px;padding:6px 12px;min-height:32px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.seg button i{width:7px;height:7px;border-radius:50%;background:var(--c);flex:none}
+.seg button{transition:color .3s}.seg button[aria-selected=true]{color:var(--ink)}
+.seg .thumb{background:var(--bg);box-shadow:0 1px 2px rgba(0,0,0,.08),0 0 0 1px var(--line);border-radius:99px}
+.seg button:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.v1{--c:#f2a65a}.v2{--c:#a98bf0}.v3{--c:#8fc34a}
+.imp-shot{position:relative;aspect-ratio:1400/770;border-radius:8px;overflow:hidden;border:1px solid var(--line);background:#f3f5f9}
+.imp-shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;transition:opacity .25s}
+.imp-shot img.on{opacity:1}
+.imp-pts{list-style:none;padding:0!important;margin:14px 0 0!important;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 20px}
+.imp-pts li{margin:0!important;font-size:15px;color:var(--body);display:flex;gap:10px;align-items:baseline}
+.imp-pts li::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--c);flex:none;transform:translateY(-1px)}
+.imp-pts[hidden]{display:none}
+.sec .imp-note{font-size:15px;line-height:1.7;color:var(--body);margin:16px 0 0}.imp-note[hidden]{display:none}.imp-note{animation:note-in .35s ease both}@keyframes note-in{from{opacity:0;transform:translateY(4px)}}
+@media(prefers-reduced-motion:reduce){.imp-note{animation:none}}
+@media(prefers-reduced-motion:reduce){.thumb{transition:none}}
+@media(max-width:720px){.imp-pts{grid-template-columns:minmax(0,1fr)}.seg{max-width:100%;overflow-x:auto}}
+@media(prefers-reduced-motion:reduce){.imp-shot img{transition:none}}
+.feat{margin:48px 0}
+.feat h4{margin:0 0 6px!important;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.feat h4 span{font:12px var(--mono);color:var(--mute);font-weight:400}
+.feat h4 em{font:normal 11px var(--mono);color:var(--mute);border:1px solid var(--line);border-radius:99px;padding:2px 8px;margin-left:auto}
+.feat>p{margin:0 0 16px!important}
+.vid{aspect-ratio:1400/760;border-radius:8px;border:1px dashed var(--line);background:var(--soft);display:grid;place-content:center;justify-items:center;gap:12px;font:12px var(--mono);color:var(--mute);text-align:center;padding:16px}
+.vid i{width:44px;height:44px;border-radius:50%;background:var(--bg);border:1px solid var(--line);display:grid;place-items:center}
+.vid i::before{content:"";border-left:11px solid var(--mute);border-top:7px solid transparent;border-bottom:7px solid transparent;margin-left:3px}
+.vidv{display:block;width:100%;height:auto;aspect-ratio:1600/870;border-radius:8px;border:1px solid var(--line);background:#f3f5f9}
+.quote{font-size:clamp(18px,1.7vw,20px)!important;line-height:1.45!important;letter-spacing:-.01em;border-left:2px solid var(--acc);padding-left:18px;margin:24px 0}
+.cs-end{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding:32px 0 8px;border-top:1px solid var(--line)}
+.cs-end a{font:13px var(--mono);color:var(--mute);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.cs-end a:hover{color:var(--ink)}
+@media(max-width:900px){.cs-body{grid-template-columns:minmax(0,1fr);gap:0}.toc{position:sticky;top:var(--hh,0px);z-index:2;flex-direction:row;overflow-x:auto;gap:4px;padding:8px 0;background:var(--bg);border-bottom:1px solid var(--line);scrollbar-width:none}.toc a{flex:none;border:0;padding:8px 10px;border-radius:99px}.toc .thumb{width:var(--w,0);background:var(--soft);border-radius:99px}}
+@media(max-width:900px){.sec{scroll-margin-top:calc(var(--hh,65px) + 64px)}}
+@media(max-width:720px){.cs-meta{grid-template-columns:repeat(2,minmax(0,1fr))}.sec{padding:36px 0}.figs div{border-right:0;border-bottom:1px solid var(--line)}.figs div:last-child{border-bottom:0}}
+
+[hidden]{display:none!important}
+
+@media(max-width:880px){
+  main{grid-template-columns:minmax(0,1fr)}
+  aside{border-right:0;border-bottom:1px solid var(--line)}
+  .side{position:static;height:auto}
+  .links{padding-top:20px}
+}
+@media(max-width:600px){
+  header{grid-template-columns:minmax(0,1fr) auto}
+  .meta{grid-column:1/-1;justify-self:start;order:3}
+  .xp li{grid-template-columns:minmax(0,1fr) auto}.xp li span{grid-column:1/-1;grid-row:2}
+  .frame{border-inline:0}.rule::before,.rule::after{display:none}
+}
+/* cursor: a small sparkle (orange over anything clickable); a "View case study" pill over project covers */
+@media(hover:hover) and (pointer:fine){
+  html{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.5C12 8 16 12 21.5 12C16 12 12 16 12 21.5C12 16 8 12 2.5 12C8 12 12 8 12 2.5Z' fill='%2317181c' stroke='white' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E") 12 12,auto}
+  a,button,[role=tab],label,summary,.card,.card *,html .ctl button,html .tick,html .seg button,html .sw{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.5C12 8 16 12 21.5 12C16 12 12 16 12 21.5C12 16 8 12 2.5 12C8 12 12 8 12 2.5Z' fill='%23ff5a1f' stroke='white' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E") 12 12,pointer}
+  .cs p,.about p,.cs li,.cs h3,.cs h4,.cs-lede{cursor:text}
+  .cs p a,.about p a,.cs li a{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.5C12 8 16 12 21.5 12C16 12 12 16 12 21.5C12 16 8 12 2.5 12C8 12 12 8 12 2.5Z' fill='%23ff5a1f' stroke='white' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E") 12 12,pointer}
+}
+.vpill{position:fixed;left:0;top:0;z-index:50;pointer-events:none;display:flex;align-items:center;gap:7px;font:12px var(--mono);color:var(--ink);background:var(--bg);border:1px solid var(--line);padding:8px 13px 8px 10px;border-radius:99px;white-space:nowrap;opacity:0;scale:.92;transform-origin:0 0;transition:opacity .2s ease-out,scale .25s cubic-bezier(.2,.8,.2,1);will-change:transform;box-shadow:0 6px 20px -6px rgba(0,0,0,.35)}
+.vpill.on{opacity:1;scale:1}
+.vpill.nudge span{display:inline-block;animation:vnudge .4s cubic-bezier(.3,.7,.3,1)}
+@keyframes vnudge{20%{transform:translateX(-4px)}45%{transform:translateX(4px)}70%{transform:translateX(-2px)}}
+.vpill svg{width:12px;height:12px;fill:var(--acc);flex:none}
+@media(prefers-reduced-motion:reduce){.tick::before{animation:none}.shot>.ui{transition:none}.card:hover .shot>.ui{transform:none}}
+</style>
+</head>
+<body>
+<div class="frame">
+<header>
+  <a class="brand" href="#work"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5C12 8 16 12 21.5 12C16 12 12 16 12 21.5C12 16 8 12 2.5 12C8 12 12 8 12 2.5Z"/></svg>Jamie Hsu</a>
+  <nav aria-label="Main">
+    <a href="#work" id="nav-work" aria-current="page">Work</a>
+    <a href="#about" id="nav-about">About</a>
+  </nav>
+  <button class="meta tick" id="ticker" type="button" aria-live="polite" title="Click for another"><span id="tick-text">Renaming layers</span></button>
+</header>
+
+<main>
+  <aside>
+    <div class="side">
+      <p class="lede">I sweat the small stuff <span>so users don’t have to.</span></p>
+      <p class="facts tag"><i></i>Prev. Roblox, studying @ USC</p>
+      <div class="ctl" id="ctl" role="group" aria-label="Site settings">
+        <div class="ctl-top">
+          <div class="ctl-dial" role="img" aria-label="Analog clock showing my time in Los Angeles"><svg viewBox="0 0 100 100" aria-hidden="true">
+            <path d="M50 9v8M50 83v8M9 50h8M83 50h8" class="tk"/>
+            <text x="25" y="52.5">09</text><text x="75" y="52.5">03</text>
+            <line x1="50" y1="54" x2="50" y2="30" class="hh" id="hh"/>
+            <line x1="50" y1="56" x2="50" y2="17" class="mh" id="mh"/>
+            <line x1="50" y1="60" x2="50" y2="14" class="sh" id="sh"/>
+            <circle cx="50" cy="50" r="2.6" class="pin"/>
+          </svg></div>
+          <div class="ctl-right">
+          <div class="ctl-time"><b id="ctl-clock">9:41 AM</b><span id="ctl-date">My time · LA</span></div>
+          <div class="ctl-theme" role="group" aria-label="Theme">
+            <button type="button" data-theme="light" aria-label="Light mode"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg></button>
+            <button type="button" data-theme="dark" aria-label="Dark mode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
+          </div>
+          </div>
+        </div>
+        <div class="ctl-grid">
+          <button type="button" class="ctl-t" data-mode="lofi" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4L15.8 5.2a2 2 0 0 1 2.8 0l.2.2a2 2 0 0 1 0 2.8L8 19z"/><path d="M13.8 7.2l3 3"/></svg><span>Lo-fi</span><i></i></button>
+          <button type="button" class="ctl-t" data-mode="gray" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" class="fill"/></svg><span>Grayscale</span><i></i></button>
+          <button type="button" class="ctl-t" data-mode="grid" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 9.3h16M4 14.7h16M9.3 4v16M14.7 4v16"/></svg><span>Grid</span><i></i></button>
+          <button type="button" class="ctl-t" data-mode="inspect" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><path d="M12 9v6M9 12h6"/></svg><span>Inspect</span><i></i></button>
+        </div>
+      </div>
+      <div class="links">
+        <a href="https://www.linkedin.com/in/jamiehsuu/" target="_blank" rel="noopener"><span>LinkedIn</span><svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5l5-5M4.5 3.5h4v4"/></svg></a>
+        <a href="https://drive.google.com/file/d/16M9LB76cYy-gckRiVdDj8qKuq-C6smQM/view?usp=sharing" target="_blank" rel="noopener"><span>Resume</span><svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5l5-5M4.5 3.5h4v4"/></svg></a>
+        <a href="mailto:jamiehsu8@gmail.com"><span>jamiehsu8@gmail.com</span><svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5l5-5M4.5 3.5h4v4"/></svg></a>
+      </div>
+    </div>
+  </aside>
+
+  <section id="work-view" aria-label="Selected work">
+    <div class="feed">
+
+      <a class="card" href="#roblox">
+        <div class="shot s1"><img class="rb-logo" src="rb/logo-cover.webp" alt="White Roblox wordmark on a black background" width="1280" height="720"></div>
+        <div class="cap"><span class="n">01</span><b>Roblox</b><span class="t">Designing trusted account experiences for login, security, and recovery.</span><span class="y">Internship</span></div>
+      </a>
+
+      <a class="card" href="#vetrail">
+        <div class="shot s2v"><img class="ui cover" src="vetrail.webp" alt="Vetrail pet owner dashboard with next visit, vaccines, upcoming appointment, AI summary of a blood test and the pet's profile" width="1784" height="966"></div>
+        <div class="cap"><span class="n">02</span><b>Vetrail</b><span class="t">Streamlining the workflow for vet clinics and their clients.</span><span class="y">Startup</span></div>
+      </a>
+
+      <a class="card soon" href="#work" aria-disabled="true" title="Case study coming soon">
+        <div class="shot s3"><img class="ui cover gog" src="gog.webp" alt="Climate Resolve supervisor dashboard with a color-coded capacity forecast by month and an hours approval list" width="1512" height="982"></div>
+        <div class="cap"><span class="n">03</span><b>Climate Resolve</b><span class="t">An internal tool for tracking hours and team capacity at a climate nonprofit.</span><span class="y">Contract</span></div>
+      </a>
+
+      <a class="card" href="#crux">
+        <div class="shot s4">
+          <div class="ui cx-cover"><img src="crux/welcome.webp" alt="CRUX welcome screen: Your outdoor climbing logbook, with a climber on a boulder" width="640" height="1196"><img src="crux/snap.webp" alt="CRUX Snap to beta camera, framing a boulder to find its beta" width="640" height="1200"></div>
+        </div>
+        <div class="cap"><span class="n">04</span><b>Crux</b><span class="t">An outdoor climbing logbook with an AI beta helper.</span><span class="y">Design challenge</span></div>
+      </a>
+
+    </div>
+  </section>
+
+  <section id="about-view" class="about" hidden aria-label="About">
+    <h1>Hi, I’m Jamie!</h1>
+    <p>I’m a product &amp; UI/UX designer that believes in the power of design to make life a little easier, a bit more enjoyable, and a lot more connected. I truly believe that good design isn’t just solving problems; it’s also about understanding the people who face them. Technology at its best does not demand our attention but should instead enhance humanity. That’s the kind of design I’m passionate about creating.</p>
+    <p>Outside of design, I’m a huge adventurer! I love rock climbing, hiking, skiing, and any outdoor activity that gives me a sense of accomplishment and adrenaline. I also enjoy cuddling and spending time with my dog Snowball.</p>
+
+    <div class="reel" aria-label="Photos of Jamie" role="region" tabindex="0"><div class="reel-track"><div class="reel-set"><figure class="wide"><img src="about/snowball.webp" alt="Jamie crouching with their white dog Snowball by a frozen lake" loading="lazy"><figcaption>Snowball and me</figcaption></figure><figure><img src="about/climb.webp" alt="Jamie rock climbing at Joshua Tree" loading="lazy"><figcaption>Climbing at Joshua Tree</figcaption></figure><figure><img src="about/ski.webp" alt="Ski selfie on a snowy run" loading="lazy"><figcaption>Fresh tracks</figcaption></figure><figure class="wide"><img src="about/boulder.webp" alt="Friends on top of Plumber’s Crack, a huge split boulder in the desert" loading="lazy"><figcaption>On top of Plumber’s Crack</figcaption></figure><figure><img src="about/redwood.webp" alt="Hugging a giant redwood on a hike" loading="lazy"><figcaption>Tree hugging</figcaption></figure></div><div class="reel-set" aria-hidden="true"><figure class="wide"><img src="about/snowball.webp" alt="" loading="lazy"><figcaption>Snowball and me</figcaption></figure><figure><img src="about/climb.webp" alt="" loading="lazy"><figcaption>Climbing at Joshua Tree</figcaption></figure><figure><img src="about/ski.webp" alt="" loading="lazy"><figcaption>Fresh tracks</figcaption></figure><figure class="wide"><img src="about/boulder.webp" alt="" loading="lazy"><figcaption>On top of Plumber’s Crack</figcaption></figure><figure><img src="about/redwood.webp" alt="" loading="lazy"><figcaption>Tree hugging</figcaption></figure></div></div></div>
+
+    <h2>Experience</h2>
+    <ul class="xp">
+      <li><b>Roblox</b><span>Product design intern · Sign-in &amp; account recovery</span><time>May — Aug 2026</time></li>
+      <li><b>Chaima AI <small>a16z SR005</small></b><span>Product design intern · Web app &amp; design system</span><time>Jun — Aug 2025</time></li>
+      <li><b>Vetrail</b><span>Co-founder &amp; product designer</span><time>Jan — May 2025</time></li>
+      <li><b>Hemut <small>YC X25</small></b><span>UI/UX design intern · Mobile</span><time>Dec 2024 — Mar 2025</time></li>
+    </ul>
+  </section>
+
+  <article id="crux-view" class="cs cx" hidden aria-label="Crux case study">
+    <a class="back" href="#work">← All work</a>
+    <h1>Crux</h1>
+    <p class="cs-lede">An outdoor climbing logbook with an AI beta helper, so climbers can pick up where they left off.</p>
+    <a class="proto" href="https://jamiehsu6.github.io/Crux_climbingApp/" target="_blank" rel="noopener"><span class="dot" aria-hidden="true"></span>Try the live demo<svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5l5-5M4.5 3.5h4v4"/></svg></a>
+    <dl class="cs-meta">
+      <div><dt>Role</dt><dd>Product designer &amp; builder</dd></div>
+      <div><dt>Type</dt><dd>Design challenge</dd></div>
+      <div><dt>Tools</dt><dd>Figma, Claude Code</dd></div>
+      <div><dt>Team</dt><dd>Solo</dd></div>
+    </dl>
+    <div class="cs-hero"><div class="shot s4">
+          <div class="ui cx-cover"><img src="crux/welcome.webp" alt="CRUX welcome screen: Your outdoor climbing logbook, with a climber on a boulder" width="640" height="1196"><img src="crux/snap.webp" alt="CRUX Snap to beta camera, framing a boulder to find its beta" width="640" height="1200"></div>
+        </div></div>
+
+    <div class="cs-body">
+      <nav class="toc" aria-label="On this page">
+        <a href="#crux" data-to="cx-background">Background</a>
+        <a href="#crux" data-to="cx-problem">Problem</a>
+        <a href="#crux" data-to="cx-demo">Solution &amp; demo</a>
+        <a href="#crux" data-to="cx-decisions">Iterations</a>
+        <a href="#crux" data-to="cx-next">Next steps</a>
+      </nav>
+      <div class="cs-main">
+    <section class="sec" id="cx-background"><h2>Background</h2><div>
+      <h3>Six months, one boulder</h3>
+      <p>Over the past year I’ve gotten really into outdoor climbing, and I’m now a trip lead for USC’s Trojan Climbing Club. On every trip, I watch climbers (myself included) get stuck on a route and spend hours working out the beta. But once the trip is over, it’s easy to forget what worked and what didn’t.</p>
+      <p>In March, I couldn’t get past the crux of a climb no matter how many times I tried. Six months later, I finally sent it. Somewhere in between, I realized most of that time wasn’t spent getting stronger. It was spent re-learning moves I’d already figured out.</p>
+      <p class="quote"><b>Beta</b> <em class="pos">noun</em><br>The exact sequence of moves needed to finish a climb.</p>
+    </div></section>
+
+    <section class="sec" id="cx-problem"><h2>Problem</h2><div>
+      <h3>Beta gets lost between trips</h3>
+      <p>Outdoor climbs often take several sessions, sometimes months apart. The knowledge that gets you to the top (which hold to use, where you fell, what the conditions were) mostly lives in memory, scattered notes, or a friend’s camera roll. My goal was to help climbers keep track of their progress and figure out how to tackle the climbs they’re stuck on.</p>
+      <p>To make sure this wasn’t just my own frustration, I went around my climbing gym and asked other climbers about the problems they run into when working on a climb. The same themes kept coming up:</p>
+      <div class="pains"><div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8v4l2.5 2.5"/><circle cx="12" cy="12" r="8.5"/></svg><b>Progress is forgotten</b><p>Between trips, climbers lose track of which moves worked and where they fell.</p></div><div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h10M4 17h6"/></svg><b>Logs are scattered</b><p>Sends, attempts and notes end up spread across notes apps, photos and memory.</p></div><div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19l5-9 3 5 2-3 4 7z"/><circle cx="16" cy="6" r="1.8"/></svg><b>Stuck without a next step</b><p>When a climber can’t figure out a sequence, there’s no easy way to get beta for that exact rock.</p></div><div><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.4"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0M14 19a4 4 0 0 1 7 0"/></svg><b>Beta isn’t one-size-fits-all</b><p>Taller and shorter climbers often need different moves to solve the same problem.</p></div></div>
+    </div></section>
+
+    <section class="sec" id="cx-demo"><h2>Solution &amp; demo</h2><div>
+      <h3>A walkthrough of CRUX</h3>
+      <p>CRUX brings logging, progress and beta into one place, so climbers always know where they left off on a climb.</p>
+      <div class="feat app"><div class="ph-txt"><h4><span>01</span>Onboarding</h4><p>Climbers set up their profile with their height and wingspan, which personalize beta suggestions later on, then find other climbers to add to their crew.</p></div><video class="vidv ph-vid" src="vid/crux-onboarding.mp4" poster="vid/crux-onboarding.jpg" width="496" height="1048" autoplay muted loop playsinline preload="metadata" aria-label="Screen recording: setting up a CRUX profile with name, username, climbing style, grade scales, height and wingspan"></video></div>
+      <div class="feat app"><div class="ph-txt"><h4><span>02</span>Logging a session</h4><p>After a trip to Bishop, I log a session with every climb in one place: Hero Roof as a send, Iron Man as an attempt with a note on where I fell, plus the weather, since it affects conditions.</p></div><video class="vidv ph-vid" src="vid/crux-log.mp4" poster="vid/crux-log.jpg" width="496" height="1048" autoplay muted loop playsinline preload="metadata" aria-label="Screen recording: logging a climbing session in Bishop with climbs, notes and weather"></video></div>
+      <div class="feat app"><div class="ph-txt"><h4><span>03</span>AI beta helper</h4><p>Stuck on a climb? Upload a photo, add the location and an optional climb name, and confirm the match. CRUX then generates step-by-step beta tailored to your height and wingspan.</p></div><video class="vidv ph-vid" src="vid/crux-beta.mp4" poster="vid/crux-beta.jpg" width="496" height="1046" style="aspect-ratio:496/1046;border-radius:17.7%/8.4%" autoplay muted loop playsinline preload="metadata" aria-label="Screen recording: snapping a boulder in Red Rock Canyon, confirming the match Monkey Bars, and stepping through the suggested beta"></video></div>
+      <div class="feat app"><div class="ph-txt"><h4><span>04</span>Progress tracker</h4><p>Every session you log feeds your profile. See projects sent and your hardest grade, climbing days per month, a breakdown of sends by grade for bouldering and sport, and a calendar of past sessions to look back on.</p></div><video class="vidv ph-vid" src="vid/crux-progress.mp4" poster="vid/crux-progress.jpg" width="496" height="1048" autoplay muted loop playsinline preload="metadata" aria-label="Screen recording: the profile page with climbing stats, climbing days chart, grade breakdown and a calendar of logged sessions"></video></div>
+    </div></section>
+
+    <section class="sec" id="cx-decisions"><h2>Iterations</h2><div>
+      <h3>Refining CRUX through iterations</h3>
+      <h4>Simplifying the experience</h4>
+      <p>My first version was too complex. There were multiple ways to log the same climb, and the same information showed up in several places. I realized I was adding complexity without adding value, so I condensed the app into four main tabs, each with one clear job. Logging a climb now happens in one place, and everything else builds on that log.</p>
+      <div class="imp cx-imp" data-pts="0,1"><div class="imp-top"><h4><span>01</span>Profile &amp; progress</h4><div class="seg" role="tablist" aria-label="Profile and progress versions"><button type="button" role="tab" class="v1" aria-selected="true" data-i="0"><i></i>V1</button><button type="button" role="tab" class="v2" aria-selected="false" data-i="1"><i></i>V2</button></div></div><div class="imp-shot"><div class="pane on"><img src="crux/v1-duplicate.webp?v=2" alt="CRUX version 1 profile screen with Outdoor days, Ascents and Projects sent stats boxed in red, and the separate Progress tab circled" width="560" height="1123" loading="lazy"></div><div class="pane"><img src="crux/v2-profile.webp" alt="CRUX version 2 profile with a Progress section: 30 days, 12 months and All time filters over outdoor days, ascents, projects sent and hardest boulder" width="480" height="1012" loading="lazy"><img src="crux/v2-logs.webp" alt="CRUX version 2 profile further down: grade breakdown for sport climbs and a Logs calendar with photo thumbnails on session days" width="480" height="1012" loading="lazy"></div></div><ul class="imp-pts v1"><li>Stats duplicated on Profile</li><li>Separate Progress tab</li></ul><ul class="imp-pts v2" hidden><li>Progress section inside Profile tab</li><li>Four tabs instead of five</li><li>30 day, 12 month &amp; all-time views</li><li>Logs calendar of past sessions</li></ul><p class="imp-note">In V1, the profile repeated stats like outdoor days, ascents and projects sent (boxed in red), while the same progress data also lived in its own Progress tab (circled). The same information was duplicated across two tabs.</p><p class="imp-note" hidden>In V2, I merged Progress into Profile so everything about your climbing lives in one place. Stats can be viewed over 30 days, 12 months or all time, and a Logs calendar brings back past sessions with a photo on each climbing day. Removing the Progress tab left four clear tabs: Home, Projects, Beta and Profile.</p></div>
+      <h4>Making the AI beta helper accurate</h4>
+      <p>Many rocks look alike, so the AI struggled to identify climbs from photos alone. To improve accuracy, I gave it more context: the climb’s location and an optional climb name. I also added a confirmation step, so the climber verifies the match before any beta is generated. Beta for the wrong climb is worse than no beta at all.</p>
+      <div class="imp cx-imp" data-pts="0,1"><div class="imp-top"><h4><span>02</span>AI beta helper</h4><div class="seg" role="tablist" aria-label="AI beta helper versions"><button type="button" role="tab" class="v1" aria-selected="true" data-i="0"><i></i>V1</button><button type="button" role="tab" class="v2" aria-selected="false" data-i="1"><i></i>V2</button></div></div><div class="imp-shot"><div class="pane on"><img src="crux/beta-v1.webp" alt="CRUX version 1 route match screen: a boulder photo with the message Couldn't identify this climb, and buttons to try again or search manually" width="480" height="989" loading="lazy"></div><div class="pane"><img src="crux/beta-v2-input.webp" alt="CRUX version 2 Snap to beta screen with Red Rock Canyon entered as the location and Monkey Bars as the climb name" width="480" height="1013" loading="lazy"><img src="crux/beta-v2-confirm.webp" alt="CRUX version 2 route match asking Is this your climb?, showing Monkey Bars at Red Rock Canyon with an 80% match and a This is it button" width="480" height="1013" loading="lazy"></div></div><ul class="imp-pts v1"><li>Matched from the photo alone</li><li>Similar-looking rocks often failed</li><li>Fell back to manual search</li></ul><ul class="imp-pts v2" hidden><li>Location adds context</li><li>Optional climb name</li><li>Match confidence shown</li><li>Climber confirms before beta</li></ul><p class="imp-note">In V1, CRUX tried to identify a climb from the photo alone. Since so many boulders look alike, it often couldn’t find a match and sent climbers to search manually, which defeated the point of snapping a photo.</p><p class="imp-note" hidden>In V2, climbers add the location and, if they know it, the climb name. That extra context narrows the search, and CRUX shows its likely match with a confidence score so the climber can confirm it before any beta is generated.</p></div>
+      <figure class="bflow" aria-label="Beta helper flow"><ol><li><span>01</span>Upload a photo</li><li><span>02</span>Add location &amp; climb name<small>Name is optional</small></li><li><span>03</span>Confirm the match</li><li class="on"><span>04</span>Get step-by-step beta<small>Tailored to height &amp; wingspan</small></li></ol></figure>
+      <h4>Made for climbers</h4>
+      <p>I wanted CRUX to feel like it was made by climbers, for climbers, so I brought in small details from climbing culture. The home feed is called “From your crew,” and instead of likes, you give people bumps, like the fist bumps we give each other after a climb.</p>
+      <figure class="crew" aria-label="Example post in the From your crew feed"><span class="tryme" aria-hidden="true">Try me!<svg viewBox="0 0 12 12"><path d="M6 2v8M2.5 6.5 6 10l3.5-3.5"/></svg></span><div class="crew-card"><span class="crew-h">From your crew</span><div class="crew-post"><i aria-hidden="true">A</i><div><b>Alex sent Hero Roof</b><small>Bishop · Buttermilks</small></div><button type="button" class="bump" aria-pressed="false"><span aria-hidden="true">👊</span> Bump <em>12</em></button></div></div></figure>
+    </div></section>
+
+    <section class="sec" id="cx-next"><h2>Next steps</h2><div>
+      <h3>What I’d do with more time</h3>
+      <ul>
+        <li><b>Offline logging.</b> Many crags have no signal, so sessions should save offline and sync later.</li>
+        <li><b>Shared beta.</b> Let your crew add notes and videos to a climb you’re projecting together.</li>
+        <li><b>Testing with the club.</b> Run sessions with Trojan Climbing Club members to see how CRUX holds up on real trips.</li>
+      </ul>
+    </div></section>
+      </div>
+    </div>
+
+    <nav class="cs-end" aria-label="Case study"><a href="#work">← All work</a><a href="#top">Back to top ↑</a></nav>
+  </article>
+  <article id="roblox-view" class="cs" hidden aria-label="Roblox case study">
+    <a class="back" href="#work">← All work</a>
+    <h1>Roblox</h1>
+    <p class="cs-lede">Redesigning cross-device Quick Sign-In so it’s easier to find and easier to trust.</p>
+    <dl class="cs-meta">
+      <div><dt>Role</dt><dd>Product design intern</dd></div>
+      <div><dt>Timeline</dt><dd>12 weeks, Summer 2026</dd></div>
+      <div><dt>Tools</dt><dd>Figma, Cursor</dd></div>
+      <div><dt>Team</dt><dd>1 product manager, 2 engineers, 1 content designer</dd></div>
+    </dl>
+    <div class="cs-hero"><div class="shot s1"><img class="rb-logo" src="rb/logo-cover.webp" alt="White Roblox wordmark on a black background" width="1280" height="720"></div></div>
+
+    <div class="cs-body">
+      <nav class="toc" aria-label="On this page">
+        <a href="#roblox" data-to="rb-background">Background</a>
+        <a href="#roblox" data-to="rb-problem">Problem</a>
+        <a href="#roblox" data-to="rb-solution">Solution</a>
+        <a href="#roblox" data-to="rb-process">Design process</a>
+        <a href="#roblox" data-to="rb-iterations">Iterations</a>
+        <a href="#roblox" data-to="rb-outcome">Outcome</a>
+        <a href="#roblox" data-to="rb-takeaways">Takeaways</a>
+      </nav>
+      <div class="cs-main">
+    <section class="sec" id="rb-background"><h2>Background</h2><div>
+      <h3>Signing in across devices, without the extra steps</h3>
+      <p>I spent the summer as a product design intern on the Safety organization’s Accounts team at Roblox. My main project was leading the design of cross-device Quick Sign-In for desktop and Android TV, working closely with a product manager, two full-stack engineers and a content designer.</p>
+      <p>Quick Sign-In lets you approve a new sign-in from a device you’re already logged into, by scanning a QR code or entering a short code. It’s the fastest way to sign in on a new device, especially on surfaces like TVs, where typing a password is difficult.</p>
+    </div></section>
+
+    <section class="sec" id="rb-problem"><h2>Problem</h2><div>
+      <h3>A fast sign-in method almost nobody used</h3>
+      <p>Players switch between devices all the time, but the cross-device sign-in experience Roblox offered was hard to find and hard to use. Out of more than 8 million daily logins, fewer than 50K went through it.</p>
+      <div class="figs"><div><b>30–40%</b><span>of users switch devices every month</span></div><div><b>&lt;1%</b><span>of logins used cross-device sign-in</span></div></div>
+      <p>There was a clear gap between how players actually behave and the flow the platform provided to support that behavior. Walking through the existing experience, three problems stood out:</p>
+      <div class="rb-pains">
+        <figure><div><img src="rb/orig-desktop-b.webp" alt="Original Roblox desktop sign-in with Quick Sign-in as the last of several buttons, below the password field" width="1056" height="678" loading="lazy"></div><figcaption><b>Low discoverability</b>Quick Sign-In sat at the bottom of the page as the last of several buttons.</figcaption></figure>
+        <figure><div><img src="rb/orig-phone.webp" alt="Original mobile approval screen: plain text about signing in to a computer, a red warning line, and Confirm and Cancel buttons" width="520" height="1095" loading="lazy"></div><figcaption><b>Low trust signaling</b>The approval screen gave little context about who was signing in, or where.</figcaption></figure>
+        <figure><div><img src="rb/orig-qr-b.webp" alt="Original Quick Sign-in modal with a small, dense QR code above a manual code option" width="1400" height="894" loading="lazy"></div><figcaption><b>Poor scannability</b>The QR code was small and dense, and hidden behind an extra click.</figcaption></figure>
+      </div>
+      <h4>Objective</h4>
+      <p class="quote rb-obj">Establish Quick Sign-In as a <b>trusted</b> login method by making it <b>easier to discover</b> and <b>more visually consistent</b> across devices.</p>
+    </div></section>
+
+    <section class="sec" id="rb-solution"><h2>Solution</h2><div>
+      <h3>One sign-in experience across desktop and TV</h3>
+      <p>The redesign puts Quick Sign-In right on the sign-in page, next to every other way to log in, so players can choose the method that suits the device they’re on.</p>
+      <div class="feat"><h4><span>01</span>Quick sign-in<em>Desktop</em></h4><p>Scan the QR code with a device you’re already logged into, then confirm the prompt that appears.</p><div class="rb-duo"><video class="vidv rb-d" src="vid/rb-qsi-desk.mp4" poster="vid/rb-qsi-desk.jpg" width="1400" height="912" autoplay muted loop playsinline preload="metadata" aria-label="Screen recording: the desktop Quick sign-in page with its QR code, which signs in to the Roblox home page once approved"></video><div class="rb-pw"><video class="vidv rb-p" src="vid/rb-qsi-phone.mp4" poster="vid/rb-qsi-phone.jpg" width="420" height="944" autoplay muted loop playsinline preload="metadata" aria-label="Screen recording: a phone camera scans the QR code and the player approves the Recognize this sign-in? prompt"></video></div></div></div>
+      <div class="feat"><h4><span>02</span>Email one-time code<em>Desktop</em></h4><p>Enter your email, receive a code, and confirm. It now sits on the first page instead of behind a button.</p><div class="rb-duo"><video class="vidv rb-d rb-full" src="vid/rb-otp.mp4" poster="vid/rb-otp.jpg" width="1400" height="912" autoplay muted loop playsinline preload="metadata" aria-label="Screen recording: choosing Email one-time code, entering an email, typing the code that arrives, and signing in to the Roblox home page"></video></div></div>
+      <div class="feat"><h4><span>03</span>Accounting for SSOs<em>Desktop</em></h4><p>Upcoming single sign-on options like Google and Apple are already built into the layout, so the experience stays consistent as Roblox grows.</p><img class="rb-sol" src="rb/sol-sso.webp" alt="Desktop sign-in page with Sign in, Email one-time code, Google and Apple buttons beside the QR code" width="1600" height="1005" loading="lazy"></div>
+      <div class="feat"><h4><span>04</span>Android TV<em>TV</em></h4><p>A similar flow, adapted for TV. Quick Sign-In is the focus, so players don’t have to type with a remote or controller.</p><video class="vidv rb-tvv" src="vid/rb-tv.mp4" poster="vid/rb-tv.jpg" width="1400" height="786" autoplay muted loop playsinline preload="metadata" aria-label="Screen recording: the Android TV sign-in: opening Username and password, then requesting and entering an email one-time code, with the Quick sign-in QR code on the right"></video></div>
+    </div></section>
+
+    <section class="sec" id="rb-process"><h2>Design process</h2><div>
+      <h3>Designing and iterating with AI</h3>
+      <p>I started by mapping every way a player could sign in, and where each path led. That made it clear which methods needed a confirmation on a second device, and which went straight to the homepage.</p>
+      <figure class="rb-flow"><img src="rb/flow.webp" alt="User flow: user opens Roblox, chooses a sign-in option (QR code, email OTP, federated login, manual code entry, username and password, or guest sign-in), confirms on the approver device, sees a success page there, and lands on the homepage" width="1800" height="513" loading="lazy"></figure>
+      <p>From there, I designed in Cursor so I could build the full interactive experience rather than static frames. Faster iterations meant I could explore more options, but the AI often drifted from the Roblox design system, so I checked every screen by hand to keep it consistent.</p>
+    </div></section>
+
+    <section class="sec" id="rb-iterations"><h2>Iterations</h2><div>
+      <h3>Design decisions along the way</h3>
+      <div class="imp cx-imp rb-imp" data-pts="0,1,2"><div class="imp-top"><h4><span>01</span>Desktop sign-in</h4><div class="seg" role="tablist" aria-label="Desktop sign-in versions"><button type="button" role="tab" class="v1" aria-selected="true" data-i="0"><i></i>Original</button><button type="button" role="tab" class="v2" aria-selected="false" data-i="1"><i></i>V1</button><button type="button" role="tab" class="v3" aria-selected="false" data-i="2"><i></i>V2</button></div></div><div class="imp-shot"><div class="pane on"><img src="rb/desk-orig-b.webp" alt="Original desktop sign-in with username and password fields, then Sign In, Email Me a One-Time Code and Quick Sign-in buttons stacked below" width="1400" height="909" loading="lazy"></div><div class="pane"><img src="rb/desk-v1.webp" alt="Desktop sign-in version 1: a Sign in button on the left and the QR code inside a filled container on the right" width="1400" height="826" loading="lazy"></div><div class="pane"><img src="rb/desk-v2.webp" alt="Desktop sign-in version 2: username field, Continue and Email one-time code on the left, QR code on the right without a container" width="1400" height="880" loading="lazy"></div></div><ul class="imp-pts v1"><li>Quick Sign-In buried below other options</li><li>QR code hidden behind a click</li></ul><ul class="imp-pts v2" hidden><li>QR code visible on the first page</li><li>Extra click before typing a username</li><li>Email code hidden</li></ul><ul class="imp-pts v3" hidden><li>Removed the filled container</li><li>Username first</li><li>Every sign-in method surfaced</li></ul><p class="imp-note">In the original, Quick Sign-In was the last of several buttons, and the QR code only appeared in a modal after clicking it.</p><p class="imp-note" hidden>V1 brought the QR code onto the sign-in page. But players had to click Sign in before they could type a username, and the email code option disappeared from the first page.</p><p class="imp-note" hidden>In V2, I removed the filled container around Quick Sign-In so it sits at the same level as everything else. The username field comes first, so players can start signing in right away, and the email code is visible from the start.</p></div>
+
+      <div class="imp cx-imp rb-imp" data-pts="0,0,1,2"><div class="imp-top"><h4><span>02</span>Android TV sign-in</h4><div class="seg" role="tablist" aria-label="Android TV sign-in versions"><button type="button" role="tab" class="v1" aria-selected="true" data-i="0"><i></i>Original</button><button type="button" role="tab" class="v1" aria-selected="false" data-i="1"><i></i>Original · QR</button><button type="button" role="tab" class="v2" aria-selected="false" data-i="2"><i></i>V1</button><button type="button" role="tab" class="v3" aria-selected="false" data-i="3"><i></i>V2</button></div></div><div class="imp-shot"><div class="pane on"><img class="rb-photo" src="rb/tv-orig3.webp" alt="Photo of the original Roblox sign-in on a TV: username and password fields, then Sign In, Email Me a One-Time Code and Quick Sign-In buttons stacked below" width="1400" height="833" loading="lazy"></div><div class="pane"><img class="rb-photo" src="rb/tv-orig4.webp" alt="Photo of the original Quick Sign-In modal on a TV: a small QR code as option 1 and a six-character code as option 2" width="1400" height="833" loading="lazy"></div><div class="pane"><img src="rb/tv-v1.webp" alt="Android TV version 1: Get started with Create an account and Other sign-in options, and a QR code with instructions below it" width="1400" height="788" loading="lazy"></div><div class="pane"><img src="rb/tv-v2.webp" alt="Android TV version 2: a Quick sign-in heading and instructions above the QR code, with Username and password focused first" width="1400" height="788" loading="lazy"></div></div><ul class="imp-pts v1"><li>Desktop layout shown on a TV</li><li>Quick Sign-In buried at the bottom</li><li>Small QR code, hard to scan from afar</li></ul><ul class="imp-pts v2" hidden><li>No heading for the QR code</li><li>Sign-in methods hidden in a menu</li><li>Focus on “Create an account”</li></ul><ul class="imp-pts v3" hidden><li>Heading and instructions above the QR</li><li>Each sign-in method surfaced</li><li>Focus on “Username &amp; password”</li></ul><p class="imp-note">The original TV experience reused the desktop layout. Quick Sign-In sat at the bottom of a stack of buttons, below a password field that’s tedious to fill in with a remote, and the QR code only appeared after selecting it.</p><p class="imp-note" hidden>Selecting Quick Sign-In opened a modal with a small, dense QR code and tiny instructions, which were hard to read, let alone scan, from across the room.</p><p class="imp-note" hidden>V1 made the QR code much bigger, but it had no heading explaining what it was for. Sign-in methods were tucked behind “Other sign-in options,” and the default focus landed on creating an account.</p><p class="imp-note" hidden>In V2, I added a Quick sign-in heading and moved the instructions above the QR code. Each sign-in method is listed on its own, with account creation below a divider, and the default focus moved to “Username &amp; password” since most players already have an account.</p></div>
+
+      <div class="imp cx-imp rb-imp" data-pts="0,1,2"><div class="imp-top"><h4><span>03</span>Mobile approval</h4><div class="seg" role="tablist" aria-label="Mobile approval versions"><button type="button" role="tab" class="v1" aria-selected="true" data-i="0"><i></i>Original</button><button type="button" role="tab" class="v2" aria-selected="false" data-i="1"><i></i>V1</button><button type="button" role="tab" class="v3" aria-selected="false" data-i="2"><i></i>V2</button></div></div><div class="imp-shot"><div class="pane on"><img src="rb/mob-orig2.webp" alt="Original mobile approval: text-only Quick Sign-in screen with a red warning and Confirm and Cancel buttons" width="520" height="1098" loading="lazy"></div><div class="pane"><img src="rb/mob-v1.webp" alt="Mobile approval version 1: Allow this sign in? with a map, device details, a warning icon, a blue Allow button and a grey Don't allow button" width="520" height="1127" loading="lazy"></div><div class="pane"><img src="rb/mob-v2.webp" alt="Mobile approval version 2: a modal asking Recognize this sign-in? with a map, location and time, and equal-weight Allow and Don't allow buttons" width="520" height="1092" loading="lazy"></div></div><ul class="imp-pts v1"><li>Text-only, little context</li><li>Alarming red warning</li></ul><ul class="imp-pts v2" hidden><li>Map and device details</li><li>Allow button stood out</li><li>Warning icon on every prompt</li></ul><ul class="imp-pts v3" hidden><li>Equal-weight buttons</li><li>Neutral, direct copy</li><li>Removed warning icon</li><li>Full screen to modal</li></ul><p class="imp-note">The original approval screen was plain text with a red warning, which made a routine sign-in feel alarming without giving players much to go on.</p><p class="imp-note" hidden>V1 added a map and device details so players could tell whether the sign-in was theirs. But the bright Allow button made it easy to approve without thinking, and the warning icon appeared on every request.</p><p class="imp-note" hidden>In V2, Allow and Don’t allow have equal weight, adding just enough friction to prevent reflexive approval on a security prompt. The copy is more neutral and direct, the warning icon is saved for high-risk situations, and the prompt is a modal, a familiar pattern for quick security checks.</p></div>
+    </div></section>
+
+    <section class="sec" id="rb-outcome"><h2>Outcome</h2><div>
+      <h3>Handed off to engineering</h3>
+      <p>The final designs for desktop, Android TV and mobile approval were handed off to engineering. By making Quick Sign-In visible on the first page and clearer to approve, we projected a big jump in how many players use it.</p>
+      <div class="figs"><div><b>&lt;1%</b><span>of daily logins used Quick Sign-In before</span></div><div><b>~40%</b><span>of daily logins projected after the redesign</span></div></div>
+    </div></section>
+
+    <section class="sec" id="rb-takeaways"><h2>Takeaways</h2><div>
+      <h3>What I learned</h3>
+      <ul>
+        <li><b>Working through ambiguity.</b> Security flows come with a lot of open questions, and I learned to keep moving while answers were still coming in.</li>
+        <li><b>AI speeds up the work, but doesn’t make the decisions.</b> Cursor helped me explore far more options, but choosing between them, and keeping them on-system, was still my job.</li>
+        <li><b>Trust is built through the experience.</b> Small details like a map, neutral copy and balanced buttons do more to make a sign-in feel safe than any warning.</li>
+      </ul>
+    </div></section>
+      </div>
+    </div>
+
+    <nav class="cs-end" aria-label="Case study"><a href="#work">← All work</a><a href="#top">Back to top ↑</a></nav>
+  </article>
+  <article id="vetrail-view" class="cs" hidden aria-label="Vetrail case study">
+    <a class="back" href="#work">← All work</a>
+    <h1>Vetrail</h1>
+    <p class="cs-lede">Streamlining the workflow for vet clinics and their clients.</p>
+    <a class="proto" href="https://jamiehsu6.github.io/Vetrail/index.html" target="_blank" rel="noopener"><span class="dot" aria-hidden="true"></span>Try the live prototype<svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5l5-5M4.5 3.5h4v4"/></svg></a>
+    <dl class="cs-meta">
+      <div><dt>Role</dt><dd>Co-founder, Product designer</dd></div>
+      <div><dt>Timeline</dt><dd>3 months</dd></div>
+      <div><dt>Tools</dt><dd>Figma, Claude Code, Adobe Illustrator</dd></div>
+      <div><dt>Team</dt><dd>1 product manager, 2 developers</dd></div>
+    </dl>
+    <div class="cs-hero"><div class="shot s2v"><img class="ui cover" src="vetrail.webp" alt="Vetrail pet owner dashboard" width="1784" height="966"></div></div>
+
+    <div class="cs-body">
+      <nav class="toc" aria-label="On this page">
+        <a href="#vetrail" data-to="cs-background">Background</a>
+        <a href="#vetrail" data-to="cs-problem">Problem</a>
+        <a href="#vetrail" data-to="cs-solution">Solution &amp; demo</a>
+        <a href="#vetrail" data-to="cs-process">Design process</a>
+        <a href="#vetrail" data-to="cs-iterations">Iterations</a>
+        <a href="#vetrail" data-to="cs-brand">Branding</a>
+        <a href="#vetrail" data-to="cs-impact">Impact &amp; results</a>
+        <a href="#vetrail" data-to="cs-takeaways">Takeaways</a>
+      </nav>
+      <div class="cs-main">
+    <section class="sec" id="cs-background"><h2>Background</h2><div>
+      <h3>From personal frustration to purpose</h3>
+      <p>As a dog mom to Snowball (the craziest husky ever), I’ve experienced how frustrating it can be to switch vet clinics — endless phone calls, missing records, and delays with scheduling records from the previous clinic. Since Snowball’s files weren’t digitalized, the staff had to dig through stacks of paper to piece things together. My teammate Arin, our product manager and fellow dog parent to Cosmo, had faced the same inefficiencies.</p>
+      <p>These shared frustrations led our team to co-found Vetrail, a platform aimed at streamlining communication and client management for veterinary clinics. The idea was developed as part of USC’s LavaLab, a startup incubator that brings together student entrepreneurs to build innovative products. Over several months, I led the design process while collaborating with a cross-functional team of one product manager and two developers.</p>
+    </div></section>
+
+    <section class="sec" id="cs-problem"><h2>Problem</h2><div>
+      <h3>Clinic chaos: disconnected systems left staff overwhelmed</h3>
+      <h4>Research &amp; user interviews</h4>
+      <p>To design a product that truly addressed the needs of veterinary clinics and pet owners, our team conducted extensive user research. Our goal was to deeply understand how information flowed between clinics and pet owners — and where it broke down. Here were some of the main questions we asked:</p>
+      <ul class="notes" aria-label="Research questions"><li>What tasks take up most of your time, and which feel the most repetitive?<small>Jamie Hsu</small></li><li>What is the most frustrating part of client communication?<small>Jamie Hsu</small></li><li>What tools or software do you currently use, and what do you like/dislike about them?<small>Jamie Hsu</small></li><li>What kinds of questions do clients call about most frequently?<small>Jamie Hsu</small></li><li>How are medical records currently stored, shared, or transferred?<small>Jamie Hsu</small></li><li>How do you keep track of follow-ups and past visit summaries?<small>Jamie Hsu</small></li></ul>
+      <p>This included interviews with over 20 veterinary professionals — vets, vet techs, and receptionists — to identify the most pressing challenges they faced in day-to-day operations. Here are the main pain points that we discovered:</p>
+      <div class="pains"><div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h3.5l1.5 4.5-2.2 1.4a11 11 0 0 0 6.3 6.3l1.4-2.2L20 15.5V19a1.5 1.5 0 0 1-1.6 1.5A16.5 16.5 0 0 1 3.5 5.6 1.5 1.5 0 0 1 5 4z"/></svg><b>Inefficient communication</b><p>Veterinary clinics were overwhelmed with phone calls and in-person requests from clients.</p></div><div><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4.5" width="14" height="16.5" rx="2"/><path d="M9 3h6v3H9zM9 11h6M9 15h6"/></svg><b>Manual data entry</b><p>A significant amount of time for vet clinics was spent manually entering new client information.</p></div><div><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="10" rx="1.5"/><path d="M2.5 19h19"/></svg><b>Minimal digitalization</b><p>Clients relied on physical copies or phone calls to access their pets’ medical records.</p></div><div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v16h16M8.5 16v-3M12 16V8M15.5 16v-5"/></svg><b>Complex test results</b><p>Test and lab results are hard to interpret, requiring extra time for vets to explain to clients.</p></div></div>
+      <div class="figs"><div><b>20+</b><span>vet professionals interviewed</span></div><div><b>150+</b><span>calls a clinic gets daily</span></div><div><b>3</b><span>receptionists on the phones at once</span></div></div>
+      <p>The vet clinics we interviewed with receive 150+ calls daily, with 3 receptionists working simultaneously. Clinic staff were overwhelmed by constant updates, lab result follow-ups, and scheduling issues. Speaking with them validated what we had experienced ourselves: the process was broken, and something needed to change. Our team saw a clear opportunity for digital solutions to simplify communication, reduce overload, and improve client experience.</p>
+    </div></section>
+
+    <section class="sec" id="cs-solution"><h2>Solution &amp; demo</h2><div>
+      <h3>Reducing manual tasks by 70% to enhance clinic efficiency</h3>
+      <p>Vetrail is a platform that streamlines veterinary clinic operations and transforms client communication, making it easier for clinics to manage care and for pet owners to stay informed.</p>
+      <div class="feat" id="feat-onboarding"><h4><span>01</span>Onboarding new clients<em>Clinic</em></h4><p>Upload past records to automatically create a new client’s pet profile.</p><video class="vidv" src="vid/onboarding.mp4" poster="vid/onboarding.jpg" width="1600" height="870" autoplay muted loop playsinline preload="metadata" aria-label="Screen recording: a vet uploads a previous clinic’s records and Vetrail fills in the new client’s owner, pet, vaccine, medication and history details for review"></video></div><div class="feat" id="feat-calendar"><h4><span>02</span>Personalized calendar<em>Clinic</em></h4><p>Vets can customize their schedule, and unavailable times are blocked automatically.</p><video class="vidv" src="vid/calendar.mp4" poster="vid/calendar.jpg" width="1600" height="870" autoplay muted loop playsinline preload="metadata" aria-label="Screen recording: a vet opens Manage availability, sets appointment lengths and working hours, adds a lunch break, and the calendar blocks that time"></video></div><div class="feat" id="feat-scheduling"><h4><span>03</span>Scheduling<em>Pet owner</em></h4><p>Owners can view upcoming and past visits, check in online, and book new appointments.</p><video class="vidv" src="vid/scheduling.mp4" poster="vid/scheduling.jpg" width="1600" height="870" autoplay muted loop playsinline preload="metadata" aria-label="Screen recording: a pet owner checks in online for an upcoming visit, browses past visits, then picks a reason, day and time to book and confirm a new appointment"></video></div><div class="feat" id="feat-records"><h4><span>04</span>Health records<em>Pet owner</em></h4><p>Owners can view their pet’s full health record, and lab results come with an AI summary.</p><video class="vidv" src="vid/records.mp4" poster="vid/records.jpg" width="1600" height="870" autoplay muted loop playsinline preload="metadata" aria-label="Screen recording: a pet owner opens a blood test result with an AI summary next to the original lab report, then browses medications and medical history"></video></div>
+    </div></section>
+
+    <section class="sec" id="cs-process"><h2>Design process</h2><div>
+      <h3>Figuring out the best way to optimize efficiency for both clinics and their clients</h3>
+      <h4>User flow &amp; journey</h4>
+      <p>To ensure that Vetrail served both veterinary staff and pet owners seamlessly, we initially mapped out two distinct but interconnected user flows — one for clinic staff and one for clients. This helped us align our design decisions around key actions for each user.</p>
+      <figure class="flow"><svg viewBox="0 0 880 554" role="img" aria-label="User flow: clinic staff log in to a dashboard to add clients, message, and confirm appointments; adding a client sends a unique ID that pet owners use to sign up, then book appointments, message, pay bills, read AI-explained test results and see immunizations."><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L8 5L1 9" fill="none" stroke="context-stroke" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><path class="ln" d="M76 289.0H86a6 6 0 0 0 6-6V140.0a6 6 0 0 1 6-6H102" marker-end="url(#ah)"/><path class="ln" d="M86 289.0a6 6 0 0 1 6 6V438.0a6 6 0 0 0 6 6H102" marker-end="url(#ah)"/><rect class="card" x="330" y="30" width="170" height="164" rx="10"/><path class="head" d="M330.5 74V40a9.5 9.5 0 0 1 9.5-9.5h150a9.5 9.5 0 0 1 9.5 9.5V74z"/><text x="346" y="52.0" style="font-weight:600">Dashboard</text><line class="row" x1="330" x2="500" y1="74" y2="74"/><text x="346" y="94.0">Clients</text><path class="ln" d="M508 94.0H582" marker-end="url(#ah)"/><rect class="chip" x="590" y="78.0" width="250" height="32" rx="6"/><text x="604" y="94.0">Add client, create unique ID</text><line class="row" x1="330" x2="500" y1="114" y2="114"/><text x="346" y="134.0">Messaging</text><path class="ln" d="M508 134.0H582" marker-end="url(#ah)"/><rect class="chip" x="590" y="118.0" width="250" height="32" rx="6"/><text x="604" y="134.0">Send updates and follow-ups</text><line class="row" x1="330" x2="500" y1="154" y2="154"/><text x="346" y="174.0">Appointments</text><path class="ln" d="M508 174.0H582" marker-end="url(#ah)"/><rect class="chip" x="590" y="158.0" width="250" height="32" rx="6"/><text x="604" y="174.0">Confirm appointment requests</text><rect class="pill" x="110" y="106.0" width="160" height="56" rx="28"/><text x="190" y="127.0" text-anchor="middle">Vet login</text><text class="m" x="190" y="146.0" text-anchor="middle">email · password</text><path class="ln" d="M278 134.0H322" marker-end="url(#ah)"/><text class="m" x="114" y="90.0">CLINIC STAFF</text><rect class="card" x="330" y="300" width="170" height="244" rx="10"/><path class="head" d="M330.5 344V310a9.5 9.5 0 0 1 9.5-9.5h150a9.5 9.5 0 0 1 9.5 9.5V344z"/><text x="346" y="322.0" style="font-weight:600">Dashboard</text><line class="row" x1="330" x2="500" y1="344" y2="344"/><text x="346" y="364.0">Appointments</text><path class="ln" d="M508 364.0H582" marker-end="url(#ah)"/><rect class="chip" x="590" y="348.0" width="250" height="32" rx="6"/><text x="604" y="364.0">Book an appointment</text><line class="row" x1="330" x2="500" y1="384" y2="384"/><text x="346" y="404.0">Messaging</text><line class="row" x1="330" x2="500" y1="424" y2="424"/><text x="346" y="444.0">Billing</text><line class="row" x1="330" x2="500" y1="464" y2="464"/><text x="346" y="484.0">Test results</text><path class="ln" d="M508 484.0H582" marker-end="url(#ah)"/><rect class="chip" x="590" y="468.0" width="250" height="32" rx="6"/><text x="604" y="484.0">AI explains test results</text><line class="row" x1="330" x2="500" y1="504" y2="504"/><text x="346" y="524.0">Immunizations</text><rect class="pill" x="110" y="416.0" width="160" height="56" rx="28"/><text x="190" y="437.0" text-anchor="middle">Client sign up</text><text class="m" x="190" y="456.0" text-anchor="middle">email · password</text><path class="ln" d="M278 444.0H322" marker-end="url(#ah)"/><text class="m" x="114" y="400.0">PET OWNERS</text><circle class="st" cx="46" cy="289.0" r="30"/><text x="46" y="289.0" text-anchor="middle">Start</text><path class="ln dash" d="M840 94.0H858a8 8 0 0 1 8 8V254a8 8 0 0 1-8 8H238a8 8 0 0 0-8 8V408.0" marker-end="url(#ah)"/><rect x="452" y="251" width="132" height="22" style="fill:var(--bg)"/><text class="m" x="518" y="262" text-anchor="middle" style="fill:var(--acc)">invite with unique ID</text></svg><figcaption>Two connected flows: clinics invite clients with a unique ID</figcaption></figure>
+      <h4>From concept to structure</h4>
+      <p>With the user flow clearly defined, I translated our key tasks and pain points into mid-fidelity wireframes to begin shaping the platform’s layout and functionality. At this stage, the focus was on structure over style: prioritizing usability, content hierarchy, and interaction clarity. These wireframes laid the foundation for user testing and allowed our team to align quickly around layout decisions before diving into high-fidelity design.</p>
+      <div class="wf"><figure><svg viewBox="0 0 400 260" role="img" aria-label="Wireframe: Dashboard"><rect class="fr" x="0.5" y="0.5" width="399" height="259" rx="8"/><line class="dv" x1="92" x2="92" y1="0.5" y2="259.5"/><rect class="x" x="14" y="16" width="56" height="14" rx="2"/><path class="x" d="M14 16L70 30M70 16L14 30"/><rect class="on" x="8" y="47" width="76" height="18" rx="4"/><text class="t" x="16" y="56">Dashboard</text><text x="16" y="80">Appointments</text><text x="16" y="104">Messages</text><text x="16" y="128">Billing</text><text x="16" y="152">Test results</text><circle class="k" cx="322" cy="23" r="8"/><text class="t" x="334" y="23">Dog name</text><rect class="b" x="112.0" y="44" width="84.0" height="36" rx="3"/><text class="h" x="121.0" y="55">Breed</text><rect class="k" x="121.0" y="66" width="37.800000000000004" height="5" rx="2"/><rect class="b" x="204.0" y="44" width="84.0" height="36" rx="3"/><text class="h" x="213.0" y="55">Age</text><rect class="k" x="213.0" y="66" width="37.800000000000004" height="5" rx="2"/><rect class="b" x="296.0" y="44" width="84.0" height="36" rx="3"/><text class="h" x="305.0" y="55">Weight</text><rect class="k" x="305.0" y="66" width="37.800000000000004" height="5" rx="2"/><rect class="b" x="112.0" y="88" width="130.0" height="72" rx="3"/><text class="h" x="121.0" y="100">Next appointment</text><rect class="k" x="121.0" y="114" width="90" height="4" rx="2"/><rect class="k" x="121.0" y="123" width="60" height="4" rx="2"/><rect class="k" x="121.0" y="132" width="70" height="4" rx="2"/><rect class="b" x="250.0" y="88" width="130.0" height="72" rx="3"/><text class="h" x="259.0" y="100">Reminders</text><rect class="k" x="259.0" y="114" width="100" height="4" rx="2"/><rect class="k" x="259.0" y="123" width="80" height="4" rx="2"/><rect class="k" x="259.0" y="132" width="55" height="4" rx="2"/><rect class="b" x="112.0" y="168" width="130.0" height="72" rx="3"/><text class="h" x="121.0" y="180">Medications</text><rect class="k" x="121.0" y="194" width="80" height="4" rx="2"/><rect class="k" x="121.0" y="203" width="95" height="4" rx="2"/><rect class="k" x="121.0" y="212" width="60" height="4" rx="2"/><rect class="b" x="250.0" y="168" width="130.0" height="72" rx="3"/><text class="h" x="259.0" y="180">Allergies &amp; conditions</text><rect class="k" x="259.0" y="194" width="70" height="4" rx="2"/><rect class="k" x="259.0" y="203" width="90" height="4" rx="2"/></svg><figcaption>Pet dashboard</figcaption></figure><figure><svg viewBox="0 0 400 260" role="img" aria-label="Wireframe: Appointments"><rect class="fr" x="0.5" y="0.5" width="399" height="259" rx="8"/><line class="dv" x1="92" x2="92" y1="0.5" y2="259.5"/><rect class="x" x="14" y="16" width="56" height="14" rx="2"/><path class="x" d="M14 16L70 30M70 16L14 30"/><text x="16" y="56">Dashboard</text><rect class="on" x="8" y="71" width="76" height="18" rx="4"/><text class="t" x="16" y="80">Appointments</text><text x="16" y="104">Messages</text><text x="16" y="128">Billing</text><text x="16" y="152">Test results</text><circle class="k" cx="322" cy="23" r="8"/><text class="t" x="334" y="23">Dog name</text><text class="t" x="112" y="52">Upcoming</text><line class="acs" x1="112" x2="152.4" y1="63" y2="63"/><text x="170.4" y="52">Past</text><line class="dv" x1="112" x2="380" y1="63.5" y2="63.5"/><rect class="ac" x="314" y="44" width="66" height="16" rx="4"/><text x="347" y="52" text-anchor="middle" style="font-weight:600;font-size:8px">Schedule</text><text class="sm" x="112" y="76">Date</text><text class="sm" x="160" y="76">Time</text><text class="sm" x="202" y="76">Reason</text><text class="sm" x="278" y="76">Veterinarian</text><text class="sm" x="350" y="76">Status</text><line class="dv" x1="112" x2="380" y1="85.5" y2="85.5"/><rect class="k" x="112" y="94" width="34" height="4" rx="2"/><rect class="k" x="160" y="94" width="26" height="4" rx="2"/><rect class="k" x="202" y="94" width="50" height="4" rx="2"/><rect class="k" x="278" y="94" width="40" height="4" rx="2"/><rect class="b" x="350" y="92" width="30" height="9" rx="4.5"/><line class="dv" x1="112" x2="380" y1="107.5" y2="107.5"/><rect class="k" x="112" y="116" width="31" height="4" rx="2"/><rect class="k" x="160" y="116" width="23" height="4" rx="2"/><rect class="k" x="202" y="116" width="47" height="4" rx="2"/><rect class="k" x="278" y="116" width="37" height="4" rx="2"/><rect class="k" x="350" y="114" width="30" height="9" rx="4.5"/><line class="dv" x1="112" x2="380" y1="129.5" y2="129.5"/><rect class="k" x="112" y="138" width="28" height="4" rx="2"/><rect class="k" x="160" y="138" width="20" height="4" rx="2"/><rect class="k" x="202" y="138" width="44" height="4" rx="2"/><rect class="k" x="278" y="138" width="34" height="4" rx="2"/><rect class="k" x="350" y="136" width="30" height="9" rx="4.5"/><line class="dv" x1="112" x2="380" y1="151.5" y2="151.5"/><rect class="k" x="112" y="160" width="34" height="4" rx="2"/><rect class="k" x="160" y="160" width="26" height="4" rx="2"/><rect class="k" x="202" y="160" width="50" height="4" rx="2"/><rect class="k" x="278" y="160" width="40" height="4" rx="2"/><rect class="b" x="350" y="158" width="30" height="9" rx="4.5"/><line class="dv" x1="112" x2="380" y1="173.5" y2="173.5"/><rect class="k" x="112" y="182" width="31" height="4" rx="2"/><rect class="k" x="160" y="182" width="23" height="4" rx="2"/><rect class="k" x="202" y="182" width="47" height="4" rx="2"/><rect class="k" x="278" y="182" width="37" height="4" rx="2"/><rect class="k" x="350" y="180" width="30" height="9" rx="4.5"/><line class="dv" x1="112" x2="380" y1="195.5" y2="195.5"/><rect class="k" x="112" y="204" width="28" height="4" rx="2"/><rect class="k" x="160" y="204" width="20" height="4" rx="2"/><rect class="k" x="202" y="204" width="44" height="4" rx="2"/><rect class="k" x="278" y="204" width="34" height="4" rx="2"/><rect class="k" x="350" y="202" width="30" height="9" rx="4.5"/><line class="dv" x1="112" x2="380" y1="217.5" y2="217.5"/><rect class="k" x="112" y="226" width="34" height="4" rx="2"/><rect class="k" x="160" y="226" width="26" height="4" rx="2"/><rect class="k" x="202" y="226" width="50" height="4" rx="2"/><rect class="k" x="278" y="226" width="40" height="4" rx="2"/><rect class="b" x="350" y="224" width="30" height="9" rx="4.5"/></svg><figcaption>Appointments</figcaption></figure><figure><svg viewBox="0 0 400 260" role="img" aria-label="Wireframe: Messages"><rect class="fr" x="0.5" y="0.5" width="399" height="259" rx="8"/><line class="dv" x1="92" x2="92" y1="0.5" y2="259.5"/><rect class="x" x="14" y="16" width="56" height="14" rx="2"/><path class="x" d="M14 16L70 30M70 16L14 30"/><text x="16" y="56">Dashboard</text><text x="16" y="80">Appointments</text><rect class="on" x="8" y="95" width="76" height="18" rx="4"/><text class="t" x="16" y="104">Messages</text><text x="16" y="128">Billing</text><text x="16" y="152">Test results</text><circle class="k" cx="322" cy="23" r="8"/><text class="t" x="334" y="23">Dog name</text><rect class="on" x="112.0" y="46" width="61.0" height="86" rx="4"/><path class="acs" d="M142.5 76v14M135.5 83h14" stroke-linecap="round"/><text class="h" x="142.5" y="104" text-anchor="middle">New</text><text class="h" x="142.5" y="114" text-anchor="middle">message</text><rect class="b" x="181.0" y="46" width="61.0" height="86" rx="4"/><circle class="k" cx="211.5" cy="74" r="11"/><text class="h" x="211.5" y="96" text-anchor="middle">Dr. name</text><rect class="k" x="191.5" y="106" width="40" height="4" rx="2"/><text class="sm" x="211.5" y="120" text-anchor="middle">00/00/00</text><rect class="b" x="250.0" y="46" width="61.0" height="86" rx="4"/><circle class="k" cx="280.5" cy="74" r="11"/><text class="h" x="280.5" y="96" text-anchor="middle">Dr. name</text><rect class="k" x="260.5" y="106" width="40" height="4" rx="2"/><text class="sm" x="280.5" y="120" text-anchor="middle">00/00/00</text><rect class="b" x="319.0" y="46" width="61.0" height="86" rx="4"/><circle class="k" cx="349.5" cy="74" r="11"/><text class="h" x="349.5" y="96" text-anchor="middle">Dr. name</text><rect class="k" x="329.5" y="106" width="40" height="4" rx="2"/><text class="sm" x="349.5" y="120" text-anchor="middle">00/00/00</text><rect class="b" x="112.0" y="140" width="61.0" height="86" rx="4"/><circle class="k" cx="142.5" cy="168" r="11"/><text class="h" x="142.5" y="190" text-anchor="middle">Dr. name</text><rect class="k" x="122.5" y="200" width="40" height="4" rx="2"/><text class="sm" x="142.5" y="214" text-anchor="middle">00/00/00</text><rect class="b" x="181.0" y="140" width="61.0" height="86" rx="4"/><circle class="k" cx="211.5" cy="168" r="11"/><text class="h" x="211.5" y="190" text-anchor="middle">Dr. name</text><rect class="k" x="191.5" y="200" width="40" height="4" rx="2"/><text class="sm" x="211.5" y="214" text-anchor="middle">00/00/00</text><rect class="b" x="250.0" y="140" width="61.0" height="86" rx="4"/><circle class="k" cx="280.5" cy="168" r="11"/><text class="h" x="280.5" y="190" text-anchor="middle">Dr. name</text><rect class="k" x="260.5" y="200" width="40" height="4" rx="2"/><text class="sm" x="280.5" y="214" text-anchor="middle">00/00/00</text><rect class="b" x="319.0" y="140" width="61.0" height="86" rx="4"/><circle class="k" cx="349.5" cy="168" r="11"/><text class="h" x="349.5" y="190" text-anchor="middle">Dr. name</text><rect class="k" x="329.5" y="200" width="40" height="4" rx="2"/><text class="sm" x="349.5" y="214" text-anchor="middle">00/00/00</text></svg><figcaption>Messages</figcaption></figure><figure><svg viewBox="0 0 400 260" role="img" aria-label="Wireframe: Billing"><rect class="fr" x="0.5" y="0.5" width="399" height="259" rx="8"/><line class="dv" x1="92" x2="92" y1="0.5" y2="259.5"/><rect class="x" x="14" y="16" width="56" height="14" rx="2"/><path class="x" d="M14 16L70 30M70 16L14 30"/><text x="16" y="56">Dashboard</text><text x="16" y="80">Appointments</text><text x="16" y="104">Messages</text><rect class="on" x="8" y="119" width="76" height="18" rx="4"/><text class="t" x="16" y="128">Billing</text><text x="16" y="152">Test results</text><circle class="k" cx="322" cy="23" r="8"/><text class="t" x="334" y="23">Dog name</text><text class="t" x="112" y="52">Current bills</text><line class="acs" x1="112" x2="177.64999999999998" y1="63" y2="63"/><text x="195.64999999999998" y="52">Payment history</text><line class="dv" x1="112" x2="380" y1="63.5" y2="63.5"/><text class="sm" x="112" y="76">Date</text><text class="sm" x="178" y="76">Reason</text><text class="sm" x="272" y="76">Amount</text><text class="sm" x="350" y="76">Status</text><line class="dv" x1="112" x2="380" y1="85.5" y2="85.5"/><rect class="k" x="112" y="94" width="34" height="4" rx="2"/><rect class="k" x="178" y="94" width="26" height="4" rx="2"/><rect class="k" x="272" y="94" width="50" height="4" rx="2"/><rect class="b" x="350" y="92" width="30" height="9" rx="4.5"/><line class="dv" x1="112" x2="380" y1="107.5" y2="107.5"/><rect class="k" x="112" y="116" width="31" height="4" rx="2"/><rect class="k" x="178" y="116" width="23" height="4" rx="2"/><rect class="k" x="272" y="116" width="47" height="4" rx="2"/><rect class="k" x="350" y="114" width="30" height="9" rx="4.5"/><line class="dv" x1="112" x2="380" y1="129.5" y2="129.5"/><rect class="k" x="112" y="138" width="28" height="4" rx="2"/><rect class="k" x="178" y="138" width="20" height="4" rx="2"/><rect class="k" x="272" y="138" width="44" height="4" rx="2"/><rect class="k" x="350" y="136" width="30" height="9" rx="4.5"/><line class="dv" x1="112" x2="380" y1="151.5" y2="151.5"/><rect class="k" x="112" y="160" width="34" height="4" rx="2"/><rect class="k" x="178" y="160" width="26" height="4" rx="2"/><rect class="k" x="272" y="160" width="50" height="4" rx="2"/><rect class="b" x="350" y="158" width="30" height="9" rx="4.5"/><line class="dv" x1="112" x2="380" y1="173.5" y2="173.5"/><rect class="k" x="112" y="182" width="31" height="4" rx="2"/><rect class="k" x="178" y="182" width="23" height="4" rx="2"/><rect class="k" x="272" y="182" width="47" height="4" rx="2"/><rect class="k" x="350" y="180" width="30" height="9" rx="4.5"/><line class="dv" x1="112" x2="380" y1="195.5" y2="195.5"/><rect class="k" x="112" y="204" width="28" height="4" rx="2"/><rect class="k" x="178" y="204" width="20" height="4" rx="2"/><rect class="k" x="272" y="204" width="44" height="4" rx="2"/><rect class="k" x="350" y="202" width="30" height="9" rx="4.5"/><line class="dv" x1="112" x2="380" y1="217.5" y2="217.5"/><rect class="k" x="112" y="226" width="34" height="4" rx="2"/><rect class="k" x="178" y="226" width="26" height="4" rx="2"/><rect class="k" x="272" y="226" width="50" height="4" rx="2"/><rect class="b" x="350" y="224" width="30" height="9" rx="4.5"/></svg><figcaption>Billing</figcaption></figure></div>
+    </div></section>
+
+    <section class="sec" id="cs-iterations"><h2>Iterations</h2><div>
+      <h3>Testing, iterations &amp; finding the optimal solution</h3>
+      <p>As we tackled our biggest challenge of finding the most efficient way to onboard new clients with 40+ pages of pet history documentation, we gathered feedback after each iteration from both clinic staff and pet owners to better understand how users navigated the interface. Here’s a look at three major iterations:</p>
+      <div class="imp" data-pts="0,1,1"><div class="imp-top"><h4><span>01</span>Appointments</h4><div class="seg" role="tablist" aria-label="Appointments versions"><button type="button" role="tab" class="v1" aria-selected="true" data-i="0"><i></i>V1</button><button type="button" role="tab" class="v2" aria-selected="false" data-i="1"><i></i>V2</button><button type="button" role="tab" class="v2" aria-selected="false" data-i="2"><i></i>V2 · Expanded</button></div></div><div class="imp-shot"><img src="imp/appt-v1.webp" alt="Appointments, version 1" width="1400" height="770" loading="lazy" class="on"><img src="imp/appt-v2.webp" alt="Appointments, version 2: expandable list" width="1400" height="770" loading="lazy"><img src="imp/appt-v2-open.webp" alt="Appointments, version 2: expanded appointment with pre-visit information" width="1400" height="770" loading="lazy"></div><ul class="imp-pts v1"><li>Disconnected layout</li><li>Backwards action hierarchy</li><li>Clinic details weren’t actionable</li><li>No pre-visit information</li></ul><ul class="imp-pts v2" hidden><li>Expandable list</li><li>Reprioritized action hierarchy</li><li>Made clinic details actionable</li><li>Added pre-visit information</li></ul><p class="imp-note">The first version showed appointment details in a side panel. It repeated what was already on the card, felt disconnected from the selected appointment, and left a lot of empty space. Rescheduling took the spotlight while Cancel sat right beside it with no mention of fees, and owners still couldn’t find what they needed before a visit: directions, contact details, and prep instructions.</p><p class="imp-note" hidden>I replaced the side panel with an expandable list. Details now open inside the appointment they belong to, which removes the duplicated header and any doubt about what you’re looking at.</p><p class="imp-note" hidden>Inside, appointment details come first and management actions step back. Cancel gets a destructive treatment with the cancellation policy shown up front, the clinic’s directions and phone number are one tap away, and pre-visit steps like fasting and online check-in are spelled out. The page went from displaying information to helping owners prepare.</p></div><div class="imp" data-pts="0,1,1,1"><div class="imp-top"><h4><span>02</span>Multiple pets</h4><div class="seg" role="tablist" aria-label="Multiple pets versions"><button type="button" role="tab" class="v1" aria-selected="true" data-i="0"><i></i>V1</button><button type="button" role="tab" class="v2" aria-selected="false" data-i="1"><i></i>V2</button><button type="button" role="tab" class="v2" aria-selected="false" data-i="2"><i></i>V2 · Overview</button><button type="button" role="tab" class="v2" aria-selected="false" data-i="3"><i></i>V2 · Pet ID</button></div></div><div class="imp-shot"><img src="imp/pets-v1.webp" alt="Multiple pets, version 1: logging out to switch pets" width="1400" height="770" loading="lazy" class="on"><img src="imp/pets-v2.webp" alt="Multiple pets, version 2: pet switcher and pet ID" width="1400" height="770" loading="lazy"><img src="imp/pets-v2-home.webp" alt="Multiple pets, version 2: pet overview screen" width="1400" height="770" loading="lazy"><img src="imp/pets-v2-id.webp" alt="Multiple pets, version 2: connect a pet with its pet ID" width="1400" height="770" loading="lazy"></div><ul class="imp-pts v1"><li>One account per pet</li><li>Need to log out to switch pets</li><li>Multiple credentials to manage</li></ul><ul class="imp-pts v2" hidden><li>One account, multiple pets</li><li>Pet ID linking</li><li>Easy to add a new pet</li><li>At-a-glance pet overview</li></ul><p class="imp-note">I first built the account around a single pet. Follow-up interviews showed we’d overlooked multi-pet households: switching meant logging out and back in with a separate username and password, effectively juggling two accounts. I had to rethink how the accounts were structured.</p><p class="imp-note" hidden>I restructured accounts so one login holds every pet. A Switch pet button at the top of the sidebar turns a full logout and login into a single click.</p><p class="imp-note" hidden>Switching opens an overview of every pet on the account with updates flagged, so owners can see which pet needs attention before they choose.</p><p class="imp-note" hidden>Clinics told us the simplest way to connect pets was an ID they already assign. Owners enter it to add a pet, keeping every pet in one place and each record linked to the clinic’s system. What looked like a small usability issue ended up reshaping the whole account model.</p></div><div class="imp" data-pts="0,1,2"><div class="imp-top"><h4><span>03</span>Client intake</h4><div class="seg" role="tablist" aria-label="Client intake versions"><button type="button" role="tab" class="v1" aria-selected="true" data-i="0"><i></i>V1</button><button type="button" role="tab" class="v2" aria-selected="false" data-i="1"><i></i>V2</button><button type="button" role="tab" class="v3" aria-selected="false" data-i="2"><i></i>V3</button></div></div><div class="imp-shot"><img src="imp/intake-v1.webp" alt="Client intake, version 1: long manual intake form" width="1400" height="770" loading="lazy" class="on"><img src="imp/intake-v2.webp" alt="Client intake, version 2: record uploads by pet owners" width="1400" height="770" loading="lazy"><img src="imp/intake-v3.webp" alt="Client intake, version 3: clinic uploads records straight into their PIMS" width="1400" height="770" loading="lazy"></div><ul class="imp-pts v1"><li>Time-consuming to complete</li><li>Prone to entry errors</li></ul><ul class="imp-pts v2" hidden><li>Section-by-section uploads</li><li>No integration with the clinic’s system</li></ul><ul class="imp-pts v3" hidden><li>No manual entry</li><li>Saves directly to the clinic’s PIMS</li><li>All records in one upload</li><li>Zero work for pet owners</li></ul><p class="imp-note">Intake was one of the biggest pain points for clinics, and it involved both owners and staff. My first take was a nine-step form covering everything, health records included. In testing it took owners around 20 minutes, and manual entry invited errors like typos or the wrong vaccine, which is risky with medical data. We were saving clinics time at the owners’ expense.</p><p class="imp-note" hidden>Next, we let owners upload the records they already had. It cut manual entry but only solved half the problem: the files didn’t connect to the clinic’s system, so receptionists had to transcribe everything by hand. We had just moved the work onto clinic staff.</p><p class="imp-note" hidden>After more conversations with clinics, we integrated with their Practice Information Management Systems (PIMS), so records are transferred and parsed instead of re-entered. Because even a small parsing error matters with medical data, I added a review step where staff verify and correct the extracted info before saving. It adds back a little manual work, but we chose accuracy over full automation.</p></div>
+      <p>Feedback from both clinic staff and pet owners confirmed that the PIMS integration significantly improved the onboarding experience. Clinic staff reported a drastic reduction in manual data entry and fewer errors, allowing them to focus more on patient care rather than paperwork. Pet owners appreciated the simplicity and convenience of not having to fill out lengthy forms or upload multiple documents, making the process faster and less frustrating. Overall, the automated data transfer created a seamless experience for both sides, validating that this solution effectively addressed the core pain points identified in earlier iterations.</p>
+    </div></section>
+
+    <section class="sec" id="cs-brand"><h2>Branding</h2><div>
+      <h3>Crafting the brand identity</h3>
+      <p>When developing the brand identity for Vetrail, my goal was to create a visual language that felt trustworthy and warm. Since the platform centers around pet care, something deeply personal for users, it was important that the branding evoke a sense of comfort and reliability without feeling too clinical.</p>
+      <p>I wanted Vetrail to help make pet owners feel confident in its reliability. The color palette and overall design were shaped to reflect that balance between warmth and professionalism, making sure the platform felt approachable without losing the sense of care and credibility needed for managing things like health records and appointments.</p>
+      <p>Typography, color, and iconography were chosen to communicate clarity and ease, helping users navigate around. Overall, the branding was crafted to reflect Vetrail: a digitalized tool built to support the everyday needs of people who care about their pets.</p>
+      <div class="bb" role="img" aria-label="Vetrail brand guide: logo, icons, colors, typography and UI components"><section><h5>Logo</h5><div class="b-pan b-logo"><img src="vetrail-mark.png" alt="" width="55" height="78"><b>Vetrail</b></div></section><section><h5>Icons</h5><div class="b-pan b-ics"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-6.5 8 6.5V20H4z"/><path d="M10 20v-5h4v5"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14.5" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a7.5 7 0 0 1-10.8 6.3L4.5 19l1.3-3.8A7 7 0 0 1 4.5 11.5 7.5 7 0 0 1 20 11.5z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 9h6M9 13h6M9 17h3"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h12v17l-3-1.8-3 1.8-3-1.8-3 1.8z"/><path d="M9.5 8.5h5M9.5 12.5h5"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.5h-15z"/><path d="M10 20.5h4"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l7 2.5v5.5c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6z"/><path d="M9 12l2.2 2.2L15.5 10"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4c.6 4.2 2.8 6.4 7 7-4.2.6-6.4 2.8-7 7-.6-4.2-2.8-6.4-7-7 4.2-.6 6.4-2.8 7-7z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="10" r="1.7"/><circle cx="10.3" cy="6.5" r="1.7"/><circle cx="13.7" cy="6.5" r="1.7"/><circle cx="17" cy="10" r="1.7"/><path d="M12 11.5c-2.5 0-4.5 3-4.5 5 0 1.5 1.3 2 2.5 2 .8 0 1.3-.4 2-.4s1.2.4 2 .4c1.2 0 2.5-.5 2.5-2 0-2-2-5-4.5-5z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s6.5-5.6 6.5-11a6.5 6.5 0 0 0-13 0c0 5.4 6.5 11 6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 9.5l4-4 4 4M8 14.5l4 4 4-4"/></svg></div></section><section class="b-full"><h5>Colors</h5><div class="b-cols"><div><h6>Brand</h6><div class="b-sw" title="Navy"><i style="background:#1c4c77"></i><code>#1C4C77</code></div><div class="b-sw" title="Blue"><i style="background:#2b61b0"></i><code>#2B61B0</code></div><div class="b-sw" title="Sky tint"><i style="background:#ebf2fb"></i><code>#EBF2FB</code></div></div><div><h6>Status</h6><div class="b-sw" title="Success"><i style="background:#e8f6ec"><em style="background:#2e6b47"></em></i><code>#E8F6EC</code></div><div class="b-sw" title="Warning"><i style="background:#fff0e4"><em style="background:#9a5426"></em></i><code>#FFF0E4</code></div><div class="b-sw" title="AI"><i style="background:#eceafa"><em style="background:#5b45a8"></em></i><code>#ECEAFA</code></div></div><div><h6>Neutral</h6><div class="b-sw" title="Ink"><i style="background:#182028"></i><code>#182028</code></div><div class="b-sw" title="Slate"><i style="background:#6b7177"></i><code>#6B7177</code></div><div class="b-sw" title="Line"><i style="background:#e6e9ef"></i><code>#E6E9EF</code></div><div class="b-sw" title="Canvas"><i style="background:#f3f5f9"></i><code>#F3F5F9</code></div></div></div></section><section><h5>Typography</h5><div class="b-ty"><span>Outfit Semibold · 32</span><p class="b-o" style="font-size:26px;">Heading 1</p></div><div class="b-ty"><span>Outfit Semibold · 20</span><p class="b-o" style="font-size:18px;">Heading 2</p></div><div class="b-ty"><span>Inter Semibold · 16</span><p class="" style="font-size:14px;font-weight:600">Title</p></div><div class="b-ty"><span>Inter Regular · 15</span><p class="" style="font-size:13px;">Body</p></div><div class="b-ty"><span>Inter Regular · 13</span><p class="" style="font-size:12px;color:#6b7177!important">Caption</p></div></section><section><h5>Components</h5><div class="b-pan b-cmp"><div class="b-row"><span class="b-btn b-bp">Read summary</span><span class="b-btn b-bs">Reschedule</span><span class="b-btn b-bt">Cancel</span></div><div class="b-row"><span class="b-chip b-cg"><svg style="width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2.2" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Confirmed</span><span class="b-chip b-co">2 slightly high</span><span class="b-chip b-ca">✦ AI summary</span><span class="b-chip b-cn">ID 201794325</span><span class="b-cnt">2</span></div><div class="b-row"><div class="b-dt"><small>MAR</small><b>31</b></div><div class="b-nav"><svg viewBox="0 0 24 24" style="" aria-hidden="true"><path d="M4 11l8-6.5 8 6.5V20H4z"/><path d="M10 20v-5h4v5"/></svg>Home</div><div class="b-card"><div class="b-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l7 2.5v5.5c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6z"/><path d="M9 12l2.2 2.2L15.5 10"/></svg></div><div><small>Vaccines</small><b>Up to date</b></div></div></div></div></section></div>
+    </div></section>
+
+    <section class="sec" id="cs-impact"><h2>Impact &amp; results</h2><div>
+      <h3>Paw-sitively impactful: gaining validation and early success</h3>
+      <p>Since launching our MVP, we’ve successfully onboarded three veterinary clinics as design partners — located in Cincinnati, San Jose, and Davis. These early adopters provided critical real-world feedback, helping us validate our core features and refine pain points in scheduling, communication, and document sharing.</p>
+      <div class="figs"><div><b>3</b><span>clinics onboarded as design partners</span></div><div><b>35%</b><span>less time spent on phone calls</span></div><div><b>2–3 hrs</b><span>of admin time saved each week</span></div></div>
+      <p>Through these partnerships, we’ve:</p>
+      <ul>
+        <li>Reduced time spent on phone calls by 35% by surfacing common client questions through the messaging system.</li>
+        <li>Cut 2–3 hours of administrative time per week via the new client onboarding system.</li>
+        <li>Improved appointment follow-through by enabling automated confirmations.</li>
+      </ul>
+      <p>These collaborations have shaped Vetrail into a more user-focused product. We are continuing to grow Vetrail as a startup, expanding our reach and iterating on the product to meet the evolving needs of veterinary clinics and their clients.</p>
+      <h4>Pitch decks</h4>
+      <p>Our team participated in a pitch competition where we pitched in front of 3 VCs. These are the slide decks that I designed for Vetrail.</p>
+      <a class="deck" href="https://www.figma.com/proto/BKSwF2sgsxIxzVqBg4lONb/Pitch-Decks?page-id=1221%3A3102&amp;node-id=1221-4494&amp;scaling=contain&amp;content-scaling=fixed&amp;t=b0Yts3g3vHqwOPKT-1" target="_blank" rel="noopener" aria-label="View the Vetrail pitch decks in Figma (opens in a new tab)"><div class="stage"><div class="sl s3"></div><div class="sl s2"></div><div class="sl s1"><div class="lg"><img src="vetrail-mark.png" alt="" width="55" height="78">Vetrail</div><h5>Streamlining the workflow for vet clinics and their clients.</h5><small>Pitch deck</small></div></div><div class="cap"><span>Pitch decks · Figma prototype</span><span>View deck ↗</span></div></a>
+    </div></section>
+
+    <section class="sec" id="cs-takeaways"><h2>Takeaways</h2><div>
+      <h3>Lessons in product, people, and process</h3>
+      <ul>
+        <li><b>Importance of user interviews.</b> One of the biggest lessons I learned was the importance of continuous user feedback. Building a product with the user at the center of every decision made the difference in creating something truly valuable. For Vetrail, iterating based on real feedback from veterinary professionals and pet owners ensured that the features we designed were both practical and impactful.</li>
+        <li><b>Iterate quickly, fail fast.</b> The fast-paced environment of building our MVP made me realize how crucial it is to move quickly through iterations, even if it means failing along the way. Each iteration of Vetrail revealed new insights, and those lessons helped us refine our approach and improve the product.</li>
+        <li><b>Collaboration and communication.</b> Collaborating with the developers taught me how important it is to design with the development process in mind. I learned to focus on clear, implementable design guidelines, ensuring that the transition from design to development was smooth and that the product could be built efficiently.</li>
+        <li><b>“Good design is good business.” — Thomas Watson.</b> As a co-founder, I didn’t just focus on product design, but also on how to build a business. Learning about market fit, user acquisition, and product scalability gave me a more holistic view of design as it relates to the success of a product.</li>
+      </ul>
+      <p class="quote">And finally… a HUGE shoutout to my amazing team — Arin, Andrew, and Jesse — for their unwavering support and hard work throughout this journey! Couldn’t have asked for a better team.</p>
+    </div></section>
+
+      </div>
+    </div>
+
+    <nav class="cs-end" aria-label="Case study"><a href="#work">← All work</a><a href="#top">Back to top ↑</a></nav>
+  </article>
+</main>
+
+<div class="rule"></div>
+<footer style="display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;padding:18px clamp(16px,3vw,32px);font:13px var(--mono);color:var(--mute)">
+  <span>© 2026 Jamie Hsu</span><span>Designed and built in Los Angeles</span>
+</footer>
+</div>
+
+<script>
+{
+  // little rotating status line in the header — edit these freely
+  const lines = [
+    'Renaming layers',
+    'Nudging 1px left',
+    'Kerning, quietly',
+    '8px or 12px?',
+    'Fixing the 404 page',
+    'Probably in Claude',
+    'Phone testing'
+  ];
+  const tb = document.getElementById('ticker'), tt = document.getElementById('tick-text');
+  // a mouse click shouldn't leave a focus ring on the status line (keyboard focus still shows it)
+  tb.addEventListener('mousedown', e => e.preventDefault());
+  let li = 0, busy = false;
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const next = async () => {
+    if (busy) return;
+    li = (li + 1) % lines.length;
+    if (still || !tt.animate) { tt.textContent = lines[li]; return; }
+    busy = true;
+    await tt.animate([{opacity: 1, transform: 'none'}, {opacity: 0, transform: 'translateY(-8px)'}], {duration: 220, easing: 'cubic-bezier(.4,0,1,1)', fill: 'forwards'}).finished;
+    tt.textContent = lines[li];
+    await tt.animate([{opacity: 0, transform: 'translateY(8px)'}, {opacity: 1, transform: 'none'}], {duration: 320, easing: 'cubic-bezier(0,0,.2,1)', fill: 'forwards'}).finished;
+    busy = false;
+  };
+  let timer = still ? 0 : setInterval(next, 3500);
+  tb.addEventListener('click', () => { next(); if (timer) { clearInterval(timer); timer = setInterval(next, 3500); } });
+
+  // sliding highlight: one .thumb per bar, moved under the active item
+  const slides = [];
+  const slider = (bar, pick) => {
+    bar.classList.add('slide');
+    const t = document.createElement('span'); t.className = 'thumb snap'; t.setAttribute('aria-hidden', 'true'); bar.prepend(t);
+    const place = () => {
+      const el = pick(); if (!el || !el.offsetWidth) return;
+      if (t.classList.contains('snap')) t.offsetWidth;
+      t.style.setProperty('--x', el.offsetLeft + 'px'); t.style.setProperty('--y', el.offsetTop + 'px');
+      t.style.setProperty('--w', el.offsetWidth + 'px'); t.style.setProperty('--h', el.offsetHeight + 'px');
+      if (t.classList.contains('snap')) requestAnimationFrame(() => requestAnimationFrame(() => t.classList.remove('snap')));
+    };
+    const snap = () => { t.classList.add('snap'); place(); };
+    new ResizeObserver(snap).observe(bar);
+    slides.push(place); return place;
+  };
+  const navPlace = slider(document.querySelector('header nav'), () => document.querySelector('header nav a[aria-current]'));
+  // Work / About views on the hash
+  const views = {work: document.getElementById('work-view'), about: document.getElementById('about-view'), vetrail: document.getElementById('vetrail-view'), roblox: document.getElementById('roblox-view'), crux: document.getElementById('crux-view')};
+  const route = () => {
+    const h = location.hash.slice(1), v = h in views ? h : 'work';
+    for (const k in views) {
+      views[k].hidden = k !== v;
+      const a = document.getElementById('nav-' + k);
+      if (!a) continue;
+      if (k === v || (k === 'work' && !document.getElementById('nav-' + v))) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    }
+    document.querySelector('main').classList.toggle('solo', !document.getElementById('nav-' + v));
+    navPlace();
+    if (v === 'about') document.querySelectorAll('.reel img').forEach(i => i.loading = 'eager');
+  };
+  // crux: the bump button
+  document.querySelectorAll('.bump').forEach(b => b.addEventListener('click', () => { const on = b.getAttribute('aria-pressed') !== 'true', n = b.querySelector('em');
+    b.setAttribute('aria-pressed', on); n.textContent = +n.textContent + (on ? 1 : -1); b.classList.remove('pop'); void b.offsetWidth; if (on) b.classList.add('pop'); }));
+  document.querySelectorAll('.cs-end a[href="#top"]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); scrollTo({top: 0, behavior: 'smooth'}); }));
+  // keep track of the sticky header's height for the case study menu
+  const hdr = document.querySelector('header');
+  const hro = new ResizeObserver(() => document.documentElement.style.setProperty('--hh', hdr.offsetHeight + 'px'));
+  hro.observe(hdr);
+  // case study side menu: scroll to a section, light up the one in view
+  const spies = [...document.querySelectorAll('article.cs')].map(art => {
+    const toc = [...art.querySelectorAll('.toc a')], secs = [...art.querySelectorAll('.sec')];
+    toc.forEach(a => a.addEventListener('click', e => {
+      e.preventDefault();
+      document.getElementById(a.dataset.to).scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+    }));
+    const tocPlace = slider(art.querySelector('.toc'), () => art.querySelector('.toc a.on'));
+    const mark = id => { toc.forEach(a => {
+      const on = a.dataset.to === id;
+      a.classList.toggle('on', on);
+      if (on && getComputedStyle(a.parentNode).flexDirection === 'row') a.parentNode.scrollTo({left: a.offsetLeft - 16, behavior: 'smooth'});
+    }); tocPlace(); };
+    mark(secs[0].id);
+    return () => { if (art.hidden) return;
+      let cur = secs[0];
+      for (const sec of secs) if (sec.getBoundingClientRect().top < innerHeight * 0.5) cur = sec;
+      mark(cur.id); };
+  });
+  let spyQ = false;
+  const spy = () => { spyQ = false; spies.forEach(f => f()); };
+  addEventListener('scroll', () => { if (!spyQ) { spyQ = true; requestAnimationFrame(spy); } }, {passive: true});
+
+  document.querySelectorAll('.imp').forEach(box => {
+    const btns = [...box.querySelectorAll('.seg button')], imgs = [...box.querySelectorAll('.imp-shot > *')], lists = [...box.querySelectorAll('.imp-pts')], notes = [...box.querySelectorAll('.imp-note')], map = box.dataset.pts.split(',').map(Number);
+    const segPlace = slider(box.querySelector('.seg'), () => box.querySelector('.seg [aria-selected=true]'));
+    const show = i => { btns.forEach((b, k) => b.setAttribute('aria-selected', k === i)); segPlace(); imgs.forEach((m, k) => m.classList.toggle('on', k === i)); lists.forEach((l, k) => l.hidden = k !== map[i]); notes.forEach((n, k) => n.hidden = k !== i); };
+    btns.forEach((b, i) => { b.addEventListener('click', () => show(i)); b.addEventListener('keydown', e => { const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (d) { const j = (i + d + btns.length) % btns.length; btns[j].focus(); show(j); } }); });
+  });
+
+  document.querySelectorAll('.rb-duo').forEach(d => {
+    const vs = [...d.querySelectorAll('video')], [a, b] = vs;
+    if (!b) return;
+    vs.forEach(v => v.loop = false);
+    a.addEventListener('timeupdate', () => { if (!a.paused && b.paused && !b.ended) b.play().catch(() => {}); if (a.paused && !b.paused) b.pause(); });
+    a.addEventListener('ended', () => { vs.forEach(v => { v.currentTime = 0; v.play().catch(() => {}); }); });
+  });
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll('video.vidv').forEach(v => { v.removeAttribute('autoplay'); v.pause(); v.controls = true; });
+  // "View case study" pill that follows the mouse over project covers ("Coming soon" on unfinished ones)
+  {
+    const pill = document.createElement('div');
+    pill.className = 'vpill'; pill.setAttribute('aria-hidden', 'true');
+    pill.innerHTML = '<svg viewBox="0 0 24 24"><path d="M12 2.5C12 8 16 12 21.5 12C16 12 12 16 12 21.5C12 16 8 12 2.5 12C8 12 12 8 12 2.5Z"/></svg><span>View case study →</span>';
+    document.body.append(pill);
+    const label = pill.querySelector('span');
+    let tx = 0, ty = 0, px = 0, py = 0, raf = 0, hideT;
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches, hover = matchMedia('(hover: hover) and (pointer: fine)').matches;
+    const step = () => { px += (tx - px) * (still ? 1 : .22); py += (ty - py) * (still ? 1 : .22); pill.style.transform = `translate(${px + 16}px,${py + 18}px)`; raf = Math.abs(tx - px) + Math.abs(ty - py) > .3 ? requestAnimationFrame(step) : 0; };
+    const textFor = card => card.classList.contains('soon') ? 'Coming soon' : 'View case study →';
+    if (hover) document.querySelectorAll('a.card .shot').forEach(shot => {
+      shot.addEventListener('pointerenter', e => { tx = e.clientX; ty = e.clientY; label.textContent = textFor(shot.closest('.card')); if (!pill.classList.contains('on')) { px = tx; py = ty; step(); } pill.classList.add('on'); });
+      shot.addEventListener('pointermove', e => { tx = e.clientX; ty = e.clientY; if (!raf) raf = requestAnimationFrame(step); });
+      shot.addEventListener('pointerleave', () => pill.classList.remove('on'));
+    });
+    document.querySelectorAll('a.card.soon').forEach(card => card.addEventListener('click', e => {
+      e.preventDefault();
+      label.textContent = 'Coming soon';
+      if (!hover || !pill.classList.contains('on')) { tx = px = e.clientX; ty = py = e.clientY; step(); pill.classList.add('on'); clearTimeout(hideT); hideT = setTimeout(() => pill.classList.remove('on'), 1400); }
+      if (!still) { pill.classList.remove('nudge'); void pill.offsetWidth; pill.classList.add('nudge'); }
+    }));
+    addEventListener('hashchange', () => pill.classList.remove('on'));
+  }
+  // grid: line up with the sidebar and header borders
+(()=>{const fr=document.querySelector('.frame'),as=document.querySelector('aside'),hd=document.querySelector('header');
+const fit=()=>{const f=fr.getBoundingClientRect(),fx=f.left+fr.clientLeft;
+const x=as.offsetParent&&!as.closest('main.solo')&&getComputedStyle(as).borderRightWidth!=='0px'?as.getBoundingClientRect().right-1-fx:-1;
+const y=hd.getBoundingClientRect().bottom-1-f.top;
+fr.style.setProperty('--gx',((x%24)+24)%24+'px');fr.style.setProperty('--gy',((y%24)+24)%24+'px')};
+new ResizeObserver(fit).observe(as);addEventListener('resize',fit);addEventListener('hashchange',()=>setTimeout(fit,120));fit()})();
+// control panel
+  {
+    const root = document.documentElement, ctl = document.getElementById('ctl');
+    const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches || root.classList.contains('still');
+    const store = (k, v) => { try { v === undefined ? localStorage.removeItem('jh-' + k) : localStorage.setItem('jh-' + k, v); } catch (e) {} };
+    const read = k => { try { return localStorage.getItem('jh-' + k); } catch (e) { return null; } };
+    let busy = false;
+    // change the site in a circle that grows from the button pressed
+    const reveal = (el, fn, fade) => {
+      if (!document.startViewTransition || reduced() || busy) return fn();
+      root.classList.toggle('vt-fade', !!fade);
+      const b = el.getBoundingClientRect();
+      root.style.setProperty('--rx', (b.left + b.width / 2) + 'px'); root.style.setProperty('--ry', (b.top + b.height / 2) + 'px');
+      busy = true; document.startViewTransition(fn).finished.finally(() => { busy = false; root.classList.remove('vt-fade'); });
+    };
+    // clock
+    const clock = document.getElementById('ctl-clock'), date = document.getElementById('ctl-date');
+    const tick = () => { const d = new Date();
+      clock.textContent = d.toLocaleTimeString('en-US', {timeZone: 'America/Los_Angeles', hour: 'numeric', minute: '2-digit'});
+      date.textContent = d.toLocaleDateString('en-US', {timeZone: 'America/Los_Angeles', month: 'short', day: 'numeric'}) + ' · LA'; };
+    const hh = document.getElementById('hh'), mh = document.getElementById('mh'), sh = document.getElementById('sh');
+    const fmt = new Intl.DateTimeFormat('en-US', {timeZone: 'America/Los_Angeles', hour: 'numeric', minute: 'numeric', second: 'numeric', hourCycle: 'h23'});
+    const hands = () => { const t = {}; fmt.formatToParts(new Date()).forEach(x => t[x.type] = +x.value);
+      const sec = t.second, min = t.minute + sec / 60, hr = (t.hour % 12) + min / 60;
+      hh.style.transform = `rotate(${hr * 30}deg)`; mh.style.transform = `rotate(${min * 6}deg)`; sh.style.transform = `rotate(${sec * 6}deg)`;
+      if (sec === 0) tick(); };
+    tick(); hands(); setInterval(hands, 1000);
+    // light / dark
+    if (matchMedia('(hover: hover) and (pointer: fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      ctl.addEventListener('pointermove', e => { const b = ctl.getBoundingClientRect(), x = (e.clientX - b.left) / b.width - .5, y = (e.clientY - b.top) / b.height - .5;
+        ctl.classList.add('hov'); ctl.style.setProperty('--ty', (x * 7).toFixed(2) + 'deg'); ctl.style.setProperty('--tx', (-y * 7).toFixed(2) + 'deg'); });
+      ctl.addEventListener('pointerleave', () => { if (busy) return; ctl.classList.remove('hov'); ctl.style.setProperty('--tx', '0deg'); ctl.style.setProperty('--ty', '0deg'); });
+    }
+    // hover look is held by a class, so a fade (which briefly hides the real hover) can't drop and re-bounce it
+    const hovs = [...ctl.querySelectorAll('.ctl-t,.ctl-top,.ctl-theme button')];
+    const setHv = t => hovs.forEach(el => el.classList.toggle('hv', !!t && el.contains(t)));
+    document.addEventListener('pointermove', e => { if (!busy) setHv(e.pointerType === 'mouse' ? e.target : null); }, {passive: true});
+    document.addEventListener('pointerover', e => { if (!busy) setHv(e.pointerType === 'mouse' ? e.target : null); });
+    document.documentElement.addEventListener('pointerleave', () => { if (!busy) setHv(null); });
+    let themeT;
+    const tb = [...ctl.querySelectorAll('.ctl-theme button')], bar = ctl.querySelector('.ctl-theme');
+    const cur = () => root.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    const themePlace = slider(bar, () => bar.querySelector('[aria-pressed=true]'));
+    const markTheme = () => { tb.forEach(b => b.setAttribute('aria-pressed', b.dataset.theme === cur())); themePlace(); };
+    if (read('theme')) root.dataset.theme = read('theme');
+    tb.forEach(b => b.addEventListener('click', () => { if (b.dataset.theme === cur()) return;
+      tb.forEach(x => x.setAttribute('aria-pressed', x === b)); themePlace();
+      b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop');
+      if (reduced()) root.dataset.theme = b.dataset.theme;
+      else { clearTimeout(themeT); root.classList.add('theming'); void root.offsetWidth; root.dataset.theme = b.dataset.theme;
+        themeT = setTimeout(() => root.classList.remove('theming'), 700); } store('theme', b.dataset.theme); }));
+    markTheme();
+    // mode tiles
+    const vids = () => document.querySelectorAll('video.vidv');
+    // inspect overlay
+    const ib = document.createElement('div'); ib.className = 'insp-box'; ib.setAttribute('aria-hidden', 'true');
+    ib.innerHTML = '<div class="insp-tag"><b></b><span></span><em></em></div>'; document.body.append(ib);
+    const [iName, iSize, iFont] = ib.querySelectorAll('.insp-tag > *');
+    const inspect = e => {
+      let el = e.target; if (el.closest('svg')) el = el.closest('svg');
+      if (!el.closest('main,header,footer') || el.closest('.ctl')) { ib.classList.remove('on'); return; }
+      const b = el.getBoundingClientRect(), cs = getComputedStyle(el);
+      ib.style.transform = `translate(${b.left}px,${b.top}px)`; ib.style.width = b.width + 'px'; ib.style.height = b.height + 'px';
+      ib.classList.toggle('below', b.top < 90);
+      const cls = [...el.classList].filter(c => !/^(on|vt-|insp)/.test(c))[0];
+      iName.textContent = el.tagName.toLowerCase() + (cls ? '.' + cls : '');
+      iSize.textContent = Math.round(b.width) + ' × ' + Math.round(b.height);
+      iFont.textContent = el.childElementCount < 3 && el.textContent.trim() ? cs.fontFamily.split(',')[0].replace(/"/g, '') + ' ' + parseFloat(cs.fontSize) + 'px' : '';
+      ib.classList.add('on');
+    };
+    const side = {inspect: on => { on ? addEventListener('pointerover', inspect) : (removeEventListener('pointerover', inspect), ib.classList.remove('on')); }};
+    addEventListener('scroll', () => ib.classList.remove('on'), {passive: true});
+    ctl.querySelectorAll('.ctl-t').forEach(t => {
+      const m = t.dataset.mode, set = on => { root.classList.toggle(m, on); t.setAttribute('aria-pressed', on); side[m] && side[m](on); };
+      if (read(m) === '1') set(true);
+
+      t.addEventListener('click', () => { const on = t.getAttribute('aria-pressed') !== 'true';
+        t.setAttribute('aria-pressed', on);
+        const go = () => set(on);
+        m === 'grid' || m === 'inspect' ? go() : reveal(t, go, true);
+        store(m, on ? '1' : undefined); });
+    });
+  }
+  // soft page change: fade the old page out, then the new one up and in
+  const main = document.querySelector('main'), aside = main.querySelector('aside');
+  const keyOf = () => { const h = location.hash.slice(1); return h in views ? h : 'work'; };
+  const replay = el => { el.classList.remove('vt-enter'); void el.offsetWidth; el.classList.add('vt-enter'); };
+  let vtT, outs = [];
+  // back / forward between views: mouse side buttons, trackpad swipe, Cmd+[ / Cmd+],
+  // kept in the page, because the frame the site runs in doesn't always pass them through
+  let restoreY = 0, cur = keyOf(), viaLink = false, viaUs = false;
+  const back = [], fwd = [];
+  document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (a && a.getAttribute('href').slice(1) in views) viaLink = true; }, true);
+  addEventListener('hashchange', () => {
+    const k = keyOf(), here = {k: cur, y: scrollY};
+    if (!viaUs) restoreY = 0;
+    if (k !== cur) {
+      if (viaUs) {}
+      else if (!viaLink && back.length && back[back.length - 1].k === k) { restoreY = back.pop().y; fwd.push(here); }
+      else if (!viaLink && fwd.length && fwd[fwd.length - 1].k === k) { restoreY = fwd.pop().y; back.push(here); }
+      else { back.push(here); fwd.length = 0; }
+    }
+    viaLink = viaUs = false; cur = k;
+  });
+  const step = dir => {
+    const from = dir < 0 ? back : fwd, to = dir < 0 ? fwd : back;
+    let t = from.pop();
+    if (!t && dir < 0 && cur !== 'work') t = {k: 'work', y: 0};
+    if (!t) return false;
+    to.push({k: cur, y: scrollY}); viaUs = true; restoreY = t.y;
+    location.replace('#' + t.k);
+    return true;
+  };
+  const canStep = dir => dir < 0 ? back.length > 0 || cur !== 'work' : fwd.length > 0;
+  addEventListener('mouseup', e => { if (e.button === 3 || e.button === 4) { e.preventDefault(); step(e.button === 3 ? -1 : 1); } });
+  addEventListener('mousedown', e => { if (e.button === 3 || e.button === 4) e.preventDefault(); });
+  addEventListener('keydown', e => {
+    if (e.target.closest('input,textarea,[contenteditable]')) return;
+    const d = ((e.metaKey && e.key === '[') || (e.altKey && e.key === 'ArrowLeft')) ? -1 : ((e.metaKey && e.key === ']') || (e.altKey && e.key === 'ArrowRight')) ? 1 : 0;
+    if (d && step(d)) e.preventDefault();
+  });
+  const scrollsX = el => { for (; el && el !== document.body; el = el.parentElement) { const o = getComputedStyle(el).overflowX; if ((o === 'auto' || o === 'scroll') && el.scrollWidth > el.clientWidth + 1) return true; } return false; };
+  let sx = 0, wT, fired = false;
+  addEventListener('wheel', e => {
+    if (Math.abs(e.deltaX) <= Math.abs(e.deltaY) * 1.5 || scrollsX(e.target)) return;
+    const d = e.deltaX < 0 ? -1 : 1;
+    if (!canStep(d)) return;
+    e.preventDefault();
+    clearTimeout(wT); wT = setTimeout(() => { sx = 0; fired = false; }, 250);
+    if (fired) return;
+    sx += e.deltaX;
+    if (Math.abs(sx) > 110) { fired = true; step(d); }
+  }, {passive: false});
+  addEventListener('hashchange', () => {
+    const k = keyOf(), solo = !document.getElementById('nav-' + k), asideFlip = main.classList.contains('solo') !== solo;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { route(); scrollTo(0, restoreY); return; }
+    // move the menu highlight right away
+    for (const n in views) { const a = document.getElementById('nav-' + n); if (a) a.toggleAttribute('aria-current', n === k || (n === 'work' && solo)); }
+    document.querySelectorAll('header nav a[aria-current]').forEach(a => a.setAttribute('aria-current', 'page'));
+    navPlace();
+    clearTimeout(vtT); outs.forEach(e => e.classList.remove('vt-leave'));
+    outs = Object.values(views).filter(el => !el.hidden);
+    if (asideFlip && !main.classList.contains('solo')) outs.push(aside);
+    outs.forEach(e => { e.classList.remove('vt-enter'); e.classList.add('vt-leave'); });
+    vtT = setTimeout(() => {
+      outs.forEach(e => e.classList.remove('vt-leave')); outs = [];
+      route(); scrollTo(0, restoreY);
+      replay(views[k]); if (asideFlip && !solo) replay(aside);
+    }, 90);
+  });
+  route();
+}
+</script>
+</body>
+</html>
