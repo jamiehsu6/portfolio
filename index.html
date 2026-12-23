@@ -272,19 +272,25 @@ video.ph-vid{display:block;width:100%;height:auto;aspect-ratio:496/1048;border:0
 .xp time{font:13px var(--mono);color:var(--mute);text-align:right;white-space:nowrap}
 .tags{display:flex;flex-wrap:wrap;gap:8px}
 .tags span{border:1px solid var(--line);border-radius:99px;padding:6px 12px;font-size:14px}
-.reel{margin:36px 0 0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
-.reel-track{display:flex;width:max-content;animation:reel 45s linear infinite}
-.reel:focus-visible .reel-track{animation-play-state:paused}
-.reel:focus-visible{outline:2px solid var(--acc);outline-offset:4px}
-.reel-set{display:flex;gap:14px;padding-right:14px}
-.reel figure{margin:0;flex:none}
-.reel img{display:block;height:240px;width:auto;aspect-ratio:3/4;object-fit:cover;border-radius:8px;background:var(--soft)}
-.reel .wide img{aspect-ratio:4/3}
-.reel figcaption{font:12px var(--mono);color:var(--mute);margin-top:8px;display:flex;align-items:center;gap:6px}
-.reel figcaption::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--acc);flex:none}
-@keyframes reel{to{transform:translateX(-50%)}}
-@media(max-width:720px){.reel img{height:200px}}
-@media(prefers-reduced-motion:reduce){.reel{overflow-x:auto;-webkit-mask-image:none;mask-image:none}.reel-track{animation:none}.reel-set[aria-hidden]{display:none}}
+/* about: a pile of polaroids you can drag around */
+.pile{position:relative;height:400px;margin:32px 0 0;user-select:none;-webkit-user-select:none}
+.ph{position:absolute;left:0;top:0;margin:0;background:#fff;padding:8px 8px 0;border-radius:3px;box-shadow:0 1px 2px rgba(0,0,0,.08),0 12px 26px -14px rgba(0,0,0,.4);transform:translate(var(--x,0),var(--y,0)) rotate(var(--r,0deg));transition:transform .55s cubic-bezier(.2,.8,.2,1),box-shadow .3s,opacity .4s;cursor:grab;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.ph img{display:block;width:150px;height:200px;object-fit:cover;border-radius:2px;pointer-events:none;-webkit-user-drag:none;background:#eee}
+.ph.wide img{width:232px;height:174px}
+.ph figcaption{font:11px var(--mono);color:#5a5a5a;padding:9px 2px 11px;white-space:nowrap}
+@media(hover:hover){.ph:hover{transform:translate(var(--x,0),var(--y,0)) rotate(var(--rh,0deg)) scale(1.04);box-shadow:0 2px 4px rgba(0,0,0,.08),0 22px 40px -16px rgba(0,0,0,.45)}}
+.ph:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.ph.drag{cursor:grabbing;transition:box-shadow .3s;transform:translate(var(--x,0),var(--y,0)) rotate(var(--r,0deg)) scale(1.06);box-shadow:0 3px 6px rgba(0,0,0,.1),0 30px 50px -18px rgba(0,0,0,.5)}
+.ph.lift{transform:translate(var(--x,0),var(--y,0)) rotate(0deg) scale(1.08);box-shadow:0 3px 6px rgba(0,0,0,.1),0 30px 50px -18px rgba(0,0,0,.5)}
+.ph.pop{animation:phpop .35s cubic-bezier(.3,.7,.3,1)}
+@keyframes phpop{45%{scale:1.05}}
+.pile:not(.dealt) .ph{opacity:0}
+.pile-bar{display:flex;align-items:center;gap:14px;margin-top:10px;font:12px var(--mono);color:var(--mute)}
+.pile-hint::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--acc);margin-right:7px;vertical-align:middle}
+.pile-tidy{font:inherit;color:var(--ink);background:none;border:1px solid var(--line);border-radius:99px;padding:4px 11px;cursor:pointer}
+.pile-tidy:hover{background:var(--soft)}
+@media(max-width:600px){.ph img{width:118px;height:157px}.ph.wide img{width:176px;height:132px}}
+@media(prefers-reduced-motion:reduce){.ph,.ph.drag{transition:none}.ph.pop{animation:none}}
 .tags.tools{margin-top:8px}.tags.tools span{background:var(--soft);border-color:transparent}
 .xp b small{font:12px var(--mono);color:var(--mute);font-weight:400;margin-left:6px;white-space:nowrap}
 
@@ -402,8 +408,8 @@ html.lofi{--acc:#9a9a9a;--wfx:linear-gradient(to top right,transparent calc(50% 
 html.lofi :is(#work-view,#about-view,article.cs,.side>:not(.ctl),header .brand){filter:grayscale(1)}
 html.lofi main :is(img,video){object-position:-99999px 0;background:var(--wfx)!important;box-shadow:0 0 0 1px #cfcfcf inset!important;border-radius:6px}
 html.lofi .avatar{background:var(--wfx);color:transparent;box-shadow:0 0 0 1px #cfcfcf inset}
-html.lofi :is(.sec p,.about p,.cs-lede,.cap .t,.lede,.facts li,.sec li,.figs span,.xp span,.reel figcaption){color:transparent!important;background-image:repeating-linear-gradient(180deg,transparent 0 .3lh,light-dark(#dedede,#3a3a40) .3lh .72lh,transparent .72lh 1lh);border-radius:3px}
-html.lofi :is(.sec p,.about p,.cs-lede,.cap .t,.lede,.facts li,.sec li,.figs span,.xp span,.reel figcaption) *{color:transparent!important;background:none}
+html.lofi :is(.sec p,.about p,.cs-lede,.cap .t,.lede,.facts li,.sec li,.figs span,.xp span,.ph figcaption){color:transparent!important;background-image:repeating-linear-gradient(180deg,transparent 0 .3lh,light-dark(#dedede,#3a3a40) .3lh .72lh,transparent .72lh 1lh);border-radius:3px}
+html.lofi :is(.sec p,.about p,.cs-lede,.cap .t,.lede,.facts li,.sec li,.figs span,.xp span,.ph figcaption) *{color:transparent!important;background:none}
 html.lofi .facts li span{color:var(--mute)!important}
 html.lofi :is(h1,h2,h3,h4,.cap b,.figs b,.xp b){font-family:var(--mono)!important;font-weight:400!important;letter-spacing:-.02em!important}
 @media(hover:hover) and (pointer:fine){html.lofi,html.lofi :is(a,button,[role=tab],label,summary,.card,.card *),html.lofi :is(.ctl button,.tick,.seg button,.sw){cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M3 21l1.2-4.6L15.8 4.8a2 2 0 0 1 2.8 0l.6.6a2 2 0 0 1 0 2.8L7.6 19.8z' fill='%23f4f4f4' stroke='%23222' stroke-width='1.5' stroke-linejoin='round'/%3E%3Cpath d='M13.8 6.8l3.4 3.4' stroke='%23222' stroke-width='1.5'/%3E%3C/svg%3E") 3 21,auto}}
@@ -684,7 +690,8 @@ html.lofi :is(h1,h2,h3,h4,.cap b,.figs b,.xp b){font-family:var(--mono)!importan
     <p>I’m a product &amp; UI/UX designer that believes in the power of design to make life a little easier, a bit more enjoyable, and a lot more connected. I truly believe that good design isn’t just solving problems; it’s also about understanding the people who face them. Technology at its best does not demand our attention but should instead enhance humanity. That’s the kind of design I’m passionate about creating.</p>
     <p>Outside of design, I’m a huge adventurer! I love rock climbing, hiking, skiing, and any outdoor activity that gives me a sense of accomplishment and adrenaline. I also enjoy cuddling and spending time with my dog Snowball.</p>
 
-    <div class="reel" aria-label="Photos of Jamie" role="region" tabindex="0"><div class="reel-track"><div class="reel-set"><figure class="wide"><img src="about/snowball.webp" alt="Jamie crouching with their white dog Snowball by a frozen lake" loading="lazy"><figcaption>Snowball and me</figcaption></figure><figure><img src="about/climb.webp" alt="Jamie rock climbing at Joshua Tree" loading="lazy"><figcaption>Climbing at Joshua Tree</figcaption></figure><figure><img src="about/ski.webp" alt="Ski selfie on a snowy run" loading="lazy"><figcaption>Fresh tracks</figcaption></figure><figure class="wide"><img src="about/boulder.webp" alt="Friends on top of Plumber’s Crack, a huge split boulder in the desert" loading="lazy"><figcaption>On top of Plumber’s Crack</figcaption></figure><figure><img src="about/redwood.webp" alt="Hugging a giant redwood on a hike" loading="lazy"><figcaption>Tree hugging</figcaption></figure></div><div class="reel-set" aria-hidden="true"><figure class="wide"><img src="about/snowball.webp" alt="" loading="lazy"><figcaption>Snowball and me</figcaption></figure><figure><img src="about/climb.webp" alt="" loading="lazy"><figcaption>Climbing at Joshua Tree</figcaption></figure><figure><img src="about/ski.webp" alt="" loading="lazy"><figcaption>Fresh tracks</figcaption></figure><figure class="wide"><img src="about/boulder.webp" alt="" loading="lazy"><figcaption>On top of Plumber’s Crack</figcaption></figure><figure><img src="about/redwood.webp" alt="" loading="lazy"><figcaption>Tree hugging</figcaption></figure></div></div></div>
+    <div class="pile" role="group" aria-label="Photos of Jamie"><figure class="ph wide" tabindex="0"><img src="about/snowball.webp" alt="Jamie crouching with their white dog Snowball by a frozen lake" draggable="false" loading="lazy"><figcaption>Snowball and me</figcaption></figure><figure class="ph" tabindex="0"><img src="about/climb.webp" alt="Jamie rock climbing at Joshua Tree" draggable="false" loading="lazy"><figcaption>Climbing at Joshua Tree</figcaption></figure><figure class="ph" tabindex="0"><img src="about/ski.webp" alt="Ski selfie on a snowy run" draggable="false" loading="lazy"><figcaption>Fresh tracks</figcaption></figure><figure class="ph wide" tabindex="0"><img src="about/boulder.webp" alt="Friends on top of Plumber’s Crack, a huge split boulder in the desert" draggable="false" loading="lazy"><figcaption>On top of Plumber’s Crack</figcaption></figure><figure class="ph" tabindex="0"><img src="about/redwood.webp" alt="Hugging a giant redwood on a hike" draggable="false" loading="lazy"><figcaption>Tree hugging</figcaption></figure></div>
+    <div class="pile-bar"><span class="pile-hint">Drag the photos around</span><button type="button" class="pile-tidy" hidden>Tidy up</button></div>
 
     <h2>Experience</h2>
     <ul class="xp">
@@ -1028,7 +1035,7 @@ html.lofi :is(h1,h2,h3,h4,.cap b,.figs b,.xp b){font-family:var(--mono)!importan
     }
     document.querySelector('main').classList.toggle('solo', !document.getElementById('nav-' + v));
     navPlace();
-    if (v === 'about') document.querySelectorAll('.reel img').forEach(i => i.loading = 'eager');
+    if (v === 'about') document.querySelectorAll('.pile img').forEach(i => i.loading = 'eager');
   };
   // crux: the bump button
   document.querySelectorAll('.bump').forEach(b => b.addEventListener('click', () => { const on = b.getAttribute('aria-pressed') !== 'true', n = b.querySelector('em');
@@ -1257,6 +1264,73 @@ new ResizeObserver(fit).observe(as);addEventListener('resize',fit);addEventListe
       replay(views[k]); if (asideFlip && !solo) replay(aside);
     }, 90);
   });
+  // about: photo pile — drag with a mouse, tap to lift on touch, "Tidy up" puts them back
+  {
+    const pile = document.querySelector('.pile');
+    if (pile) {
+      const phs = [...pile.querySelectorAll('.ph')], tidy = document.querySelector('.pile-tidy'), hint = document.querySelector('.pile-hint');
+      const spots = {wide: [[0, 70, -6], [.27, 10, 5], [.49, 96, -4], [.73, 24, 4], [1, 74, -3]], narrow: [[0, 10, -5], [1, 0, 5], [.04, 196, 4], [1, 206, -4], [.5, 330, -3]]};
+      const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!matchMedia('(hover: hover) and (pointer: fine)').matches) hint.textContent = 'Tap a photo';
+      let z = 5, dealt = false;
+      const st = phs.map(() => ({x: 0, y: 0, r: 0, moved: false}));
+      const set = (el, s) => { el.style.setProperty('--x', s.x + 'px'); el.style.setProperty('--y', s.y + 'px'); el.style.setProperty('--r', s.r + 'deg'); el.style.setProperty('--rh', (s.r / 3) + 'deg'); };
+      const layout = all => {
+        const W = pile.clientWidth, narrow = W < 600, P = narrow ? spots.narrow : spots.wide;
+        pile.style.height = (narrow ? 600 : 400) + 'px';
+        phs.forEach((el, i) => {
+          const s = st[i];
+          if (s.moved && !all) { s.x = Math.min(Math.max(s.x, -20), W - el.offsetWidth + 20); set(el, s); return; }
+          const [f, t, r] = P[i]; Object.assign(s, {x: Math.round(f * (W - el.offsetWidth)), y: t, r, moved: false}); set(el, s);
+          el.classList.remove('lift');
+        });
+        if (all) tidy.hidden = true;
+      };
+      const deal = () => {
+        dealt = true; layout(true);
+        if (still) { pile.classList.add('dealt'); return; }
+        // start stacked in the middle, then deal each photo out to its spot
+        const W = pile.clientWidth, real = st.map(s => ({...s}));
+        phs.forEach((el, i) => { el.style.transition = 'none'; set(el, {x: (W - el.offsetWidth) / 2, y: 60, r: 0}); });
+        void pile.offsetWidth; pile.classList.add('dealt');
+        phs.forEach((el, i) => { el.style.transition = ''; el.style.transitionDelay = i * 70 + 'ms'; set(el, real[i]); setTimeout(() => el.style.transitionDelay = '', 700 + i * 70); });
+      };
+      new ResizeObserver(() => { if (!pile.clientWidth) return; dealt ? layout(false) : deal(); }).observe(pile);
+      const front = el => { el.style.zIndex = ++z; };
+      const pop = el => { el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); };
+      phs.forEach((el, i) => {
+        const s = st[i];
+        el.addEventListener('pointerdown', e => {
+          front(el);
+          if (e.pointerType === 'touch' || e.button) return;
+          e.preventDefault(); el.setPointerCapture(e.pointerId);
+          const ox = e.clientX - s.x, oy = e.clientY - s.y; let moved = false, lx = e.clientX;
+          const mv = ev => {
+            if (!moved && Math.hypot(ev.clientX - e.clientX, ev.clientY - e.clientY) < 4) return;
+            if (!moved) { moved = true; el.classList.add('drag'); }
+            const W = pile.clientWidth, H = pile.clientHeight;
+            s.x = Math.min(Math.max(ev.clientX - ox, -40), W - el.offsetWidth + 40);
+            s.y = Math.min(Math.max(ev.clientY - oy, -40), H - el.offsetHeight + 40);
+            s.r = Math.max(-14, Math.min(14, s.r * .85 + (ev.clientX - lx) * .5)); lx = ev.clientX;
+            set(el, s);
+          };
+          const up = () => {
+            el.removeEventListener('pointermove', mv); el.removeEventListener('pointerup', up); el.removeEventListener('pointercancel', up);
+            el.classList.remove('drag');
+            if (moved) { s.moved = true; s.r = Math.round(Math.random() * 100 - 50) / 10; set(el, s); tidy.hidden = false; }
+            else pop(el);
+          };
+          el.addEventListener('pointermove', mv); el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
+        });
+        // touch: tap to lift a photo to the front (tap again, or another photo, to put it down)
+        let lastType = '';
+        el.addEventListener('pointerup', e => lastType = e.pointerType);
+        el.addEventListener('click', () => { if (lastType !== 'touch') return; const on = !el.classList.contains('lift'); phs.forEach(p => p.classList.remove('lift')); el.classList.toggle('lift', on); });
+        el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); front(el); pop(el); } });
+      });
+      tidy.addEventListener('click', () => layout(true));
+    }
+  }
   route();
   // analytics: count the first view, then every switch between views
   {
